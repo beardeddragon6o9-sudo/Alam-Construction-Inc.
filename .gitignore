@@ -1,0 +1,4 @@
+# Local credentials and development settings
+.env
+.env.*
+!.env.example

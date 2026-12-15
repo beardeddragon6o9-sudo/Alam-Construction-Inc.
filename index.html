@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alam Construction Inc. handles small-scale home renovations and restoration in Kelowna and the Okanagan Valley, including custom carpentry, concrete and finish work.">
+  <meta name="theme-color" content="#1c1c18">
+  <title>Alam Construction Inc. | Kelowna &amp; the Okanagan</title>
+  <link rel="preload" as="image" href="assets/backyard-lawn.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="gate">
+    <div class="shell gate-inner">
+      <a class="badge" href="#top" aria-label="Alam Construction home"><span aria-hidden="true">A</span> <span>ALAM<small>CONSTRUCTION INC.</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#work">Work log</a>
+        <a class="gate-contact" href="#contact">Tell us about your job</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="yard" aria-labelledby="company-name">
+      <!-- The three photographs share the same camera and 1672 × 941 coordinate system.
+           Only the installed surfaces are revealed, so the surroundings stay still. -->
+      <svg class="backyard" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice"
+           role="img" aria-label="A backyard renovation concept overlooking Okanagan Lake">
+        <image width="1672" height="941" href="assets/backyard-lawn.webp" />
+        <defs>
+          <image id="built" width="1672" height="941" href="assets/backyard-built.webp" />
+          <image id="finished-yard" width="1672" height="941" href="assets/backyard-finished.webp" />
+          <!-- Keep the approved sky, lake, trees and edges of the lawn in every frame. -->
+          <filter id="blend"><feGaussianBlur stdDeviation="5"/></filter>
+          <mask id="landscape">
+            <rect width="1672" height="941" fill="white"/>
+            <path fill="black" filter="url(#blend)" d="M288 360 928 376 928 326 1030 291 1287 93 1750 195 1750 696 629 881 164 595 288 577Z"/>
+          </mask>
+          <clipPath id="deck">
+            <path d="M818 553 1026 533 1608 572V595L1652 600V625L1672 629V653L1192 724 766 623V603L764 599 794 596V580L790 576 819 573Z"/>
+          </clipPath>
+          <clipPath id="patio">
+            <path d="M220 608 824 580 1190 620 1672 640V685L631 858Z"/>
+          </clipPath>
+          <clipPath id="fence">
+            <path d="M303 382 314 378 325 382 322 392 569 398 565 388 577 384 588 388 586 398 773 401 769 393 781 390 792 394 789 402 941 405V397H948V541L823 555 792 583 217 610 304 595Z"/>
+          </clipPath>
+          <clipPath id="siding">
+            <path d="M945 344 1046 330 1046 310 1672 216V634L1603 591 1473 567 1473 285 1288 309 1288 552 1028 534 945 542Z"/>
+          </clipPath>
+          <clipPath id="cedar">
+            <path d="M1041 305 1295 113 1672 211V223L1041 316Z M1285 306 1477 281 1479 567 1285 553Z"/>
+          </clipPath>
+        </defs>
+        <use href="#finished-yard" mask="url(#landscape)"/>
+        <g class="deck-shadow">
+          <g class="build-layer" clip-path="url(#deck)"><use href="#built"/></g>
+        </g>
+        <g class="build-layer" clip-path="url(#patio)"><use href="#built"/></g>
+        <g class="build-layer" clip-path="url(#fence)"><use href="#built"/></g>
+        <g class="build-layer" clip-path="url(#siding)"><use href="#built"/></g>
+        <g class="build-layer" clip-path="url(#cedar)"><use href="#built"/></g>
+        <use href="#finished-yard" class="build-layer furnished"/>
+      </svg>
+      <div class="shell yard-inner">
+        <div class="sign-assembly" id="sign-assembly">
+          <h1 class="sign" id="company-name" aria-label="Alam Construction Inc.">
+            <svg class="sign-face" viewBox="0 0 600 210" aria-hidden="true">
+              <defs>
+                <radialGradient id="steel" cx=".28" cy=".2" r=".82">
+                  <stop stop-color="#fffef4"/>
+                  <stop offset=".32" stop-color="#e9e5d8"/>
+                  <stop offset=".78" stop-color="#9a9b91"/>
+                  <stop offset="1" stop-color="#50524e"/>
+                </radialGradient>
+                <g id="bolt">
+                  <circle cy="1.5" r="8.1" fill="#100f0c" opacity=".84"/>
+                  <circle r="7.6" fill="#626459" stroke="#161712" stroke-width=".9"/>
+                  <circle r="6.3" fill="url(#steel)" stroke="#c4c3b8" stroke-width=".65"/>
+                  <path d="M-4-2Q-2-5 1-4.6" fill="none" stroke="white" stroke-linecap="round"/>
+                </g>
+                <path id="tap-rays" d="M-11-9 -23-19 M-14 0H-30 M-10 10 -21 19 M1-14 2-26" />
+              </defs>
+
+              <use href="#bolt" x="21" y="21"/>
+              <use href="#bolt" x="579" y="21"/>
+              <use href="#bolt" x="21" y="189"/>
+              <use href="#bolt" x="579" y="189"/>
+
+              <!-- The folded A from Alam's artwork, in the sign's gold and cream. -->
+              <g class="alam-mark" transform="translate(45 30.6) scale(.24)">
+                <path fill="#fec84e" d="M0 385 229 0V88L53 385ZM150 301 202 213H254L203 301ZM229 343H280L254 385ZM307 385 328 350H384L405 385Z"/>
+                <path fill="#f2e7c9" d="M229 0 458 385H405L229 88ZM53 385 74 350H130L151 385ZM254 213 280 257H228ZM150 301H203L254 385H198Z"/>
+              </g>
+              <text class="sign-name" x="173" y="123" textLength="271" lengthAdjust="spacingAndGlyphs">ALA</text>
+              <text class="sign-trade" x="43" y="182" textLength="517" lengthAdjust="spacingAndGlyphs">CONSTRUCTION INC.</text>
+              <g class="loose-m">
+                <text class="sign-name" x="444" y="123" textLength="111" lengthAdjust="spacingAndGlyphs">M</text>
+              </g>
+
+              <!-- The worker, hinge and hammer share this viewBox at every screen size. -->
+              <g class="stunt" stroke="#28251f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M692-260V105" stroke-width="6"/>
+                <path d="M692-260V105" stroke="#bba988" stroke-width="3.5"/>
+                <path d="M692-260V105" stroke="#685941" stroke-width="3.5" stroke-dasharray="1 6"/>
+                <g class="worker" transform="translate(0 -4)">
+                  <g class="boots">
+                    <path d="M657 136 686 139 691 161 680 189 660 183 667 164 658 158Z" fill="#38423e"/>
+                    <path d="M664 175 683 182 678 199 647 190 649 184Q651 179 661 181Z" fill="#674932"/>
+                    <path d="M647 188 678 197" stroke-width="5"/>
+                    <path d="M639 137H668L644 164 651 187 631 192 620 161Q619 155 639 137Z" fill="#52625e"/>
+                    <path d="M628 181 648 176 654 195 616 202 615 194Q615 188 630 186Z" fill="#865b38"/>
+                    <path d="M616 201 653 194" stroke-width="5"/>
+                    <path d="M632 182 636 185M637 181 641 184" stroke="#ebbe81" stroke-width="2"/>
+                  </g>
+                  <path d="M674 99Q682 95 688 111L696 106 705 118Q682 146 671 120Z" fill="#bb4f2c"/>
+                  <path d="M683 106Q679 99 684 96L688 95V90Q700 87 702 96L701 106 694 113Z" fill="#e3a853"/>
+                  <path d="M688 95 695 97M692 102 699 101" stroke-width="1.8"/>
+                  <path d="M634 105Q637 90 658 89Q681 88 685 105L686 142Q665 154 635 142Z" fill="#c65c34"/>
+                  <path d="M646 93 663 133 675 96" fill="#344443"/>
+                  <path d="M642 98 656 134M679 99 670 136" stroke="#ffc64a" stroke-width="8"/>
+                  <path d="M643 99 658 135M678 100 667 136" stroke="#342e27" stroke-width="4"/>
+                  <path d="M635 131Q660 138 686 131V144Q662 152 635 144Z" fill="#654127"/>
+                  <rect x="654" y="134" width="16" height="12" rx="2" fill="url(#steel)"/>
+                  <rect x="673" y="134" width="16" height="18" rx="3" fill="#925929"/>
+                  <path d="M692 111Q692 132 666 139" fill="none" stroke-width="5"/>
+                  <path d="M692 111Q692 132 666 139" fill="none" stroke="#c4b694" stroke-width="2"/>
+                  <g class="worker-head">
+                    <path d="M632 55Q634 39 656 39Q682 39 682 63V75Q680 96 656 96Q631 96 631 75Z" fill="#e3a56a"/>
+                    <path d="M674 58V74L680 72V56" fill="#533829"/>
+                    <path d="M679 72Q688 66 687 76Q685 83 678 82" fill="#df9960"/>
+                    <g class="worker-eyes" fill="#24241d" stroke="none">
+                      <ellipse cx="639" cy="71" rx="2.7" ry="3.4"/>
+                      <ellipse cx="657" cy="71" rx="2.7" ry="3.4"/>
+                    </g>
+                    <path d="M642 82Q649 89 657 81" fill="none" stroke="#623621"/>
+                    <path d="M628 54Q629 27 656 25Q684 26 686 55Z" fill="#ffbf39"/>
+                    <path d="M650 49V28Q650 24 655 24H660Q663 24 663 28V49" fill="#ffd261"/>
+                    <path d="M635 46Q637 38 643 36" fill="none" stroke="#ffdf89" stroke-width="4"/>
+                    <path d="M622 53Q643 50 687 53L689 60H621Q617 57 622 53Z" fill="#ffce55"/>
+                  </g>
+                  <path d="M645 105 635 130" stroke-width="23"/>
+                  <path d="M645 105 635 130" stroke="#b44c29" stroke-width="18"/>
+                  <g class="forearm">
+                    <path d="M637 130H604" stroke-width="22"/>
+                    <path d="M637 130H604" stroke="#ca6035" stroke-width="17"/>
+                    <path d="M615 122V138" stroke="#ffcb5a" stroke-width="6"/>
+                    <g class="swing">
+                      <g transform="translate(595 130) rotate(45)">
+                        <rect x="-57" y="-4" width="71" height="8" rx="3" fill="#bc7c43"/>
+                        <path d="M-49-1H-10" stroke="#e6b16c" stroke-width="1.6"/>
+                        <path d="M-64 5V-5Q-63-19-39-21Q-50-15-49-6V5L-52 9V14H-49V22.6H-64V14H-61V9Z" fill="url(#steel)"/>
+                        <path d="M-63 14H-50" stroke-width="1.7"/>
+                      </g>
+                      <path d="M584 129Q582 122 590 120L599 119Q606 118 607 126L605 137Q600 144 590 140Z" fill="#efb85e"/>
+                      <path d="M586 129 592 127M588 134 594 132M601 121 596 127" stroke="#825328" stroke-width="1.8"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <g fill="none" stroke="#ffb624" stroke-width="4" stroke-linecap="round">
+                <use class="tap tap-first" href="#tap-rays" x="562" y="106"/>
+                <use class="tap tap-last" href="#tap-rays" x="540" y="110"/>
+              </g>
+            </svg>
+          </h1>
+        </div>
+        <div class="yard-copy">
+          <p class="label yard-label">Kelowna · Okanagan Valley &amp; surrounding area</p>
+          <h2>Interior. Exterior.<br>Restoration.</h2>
+          <p>We bring your small-scale projects&nbsp;to&nbsp;life.</p>
+          <div class="yard-actions">
+            <a class="button" href="#contact">Tell us about your job</a>
+            <button class="replay" type="button" hidden><span aria-hidden="true">↻</span> Replay sign install</button>
+          </div>
+        </div>
+        <div class="build-controls" role="group" aria-label="Backyard renovation" hidden>
+          <button class="play-build" type="button" aria-label="Play renovation">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="play" d="M6 3 21 12 6 21Z"/>
+              <path class="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z"/>
+              <path class="restart" fill="none" stroke="currentColor" stroke-width="2.3" d="M4 4V10H10 M4.5 9A8 8 0 1 1 5 16"/>
+            </svg>
+          </button>
+          <div class="stages" role="group" aria-label="Show a renovation stage">
+            <button type="button" aria-pressed="true">Start</button>
+            <button type="button">Deck</button>
+            <button type="button">Concrete</button>
+            <button type="button">Fence</button>
+            <button type="button">Siding</button>
+            <button type="button">Cedar</button>
+            <button type="button">Finish</button>
+          </div>
+          <button class="expand-yard" type="button" aria-label="View full backyard" title="View full backyard" aria-haspopup="dialog" aria-controls="full-yard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 4H4V9 M15 4H20V9 M4 15V20H9 M15 20H20V15"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <dialog class="full-yard" id="full-yard" aria-label="Backyard renovation concept">
+        <form method="dialog"><button type="submit" aria-label="Close full view" autofocus>×</button></form>
+      </dialog>
+    </section>
+
+    <div class="guide-dock">
+      <button class="guide-toggle" type="button" aria-haspopup="dialog" aria-controls="guide" data-open-guide hidden>
+        <span class="guide-helmet" aria-hidden="true"></span> Site guide
+      </button>
+    </div>
+
+    <section class="workbench" id="services" aria-labelledby="services-heading">
+      <div class="shell section-grid">
+        <div>
+          <p class="label"><span class="mark" aria-hidden="true"></span> The workbench</p>
+          <h2 id="services-heading">What we do</h2>
+          <p>Whether you’re opening up a kitchen or adding a deck, you’ll work directly with the person doing the job.</p>
+        </div>
+        <div class="scope-list">
+          <details open>
+            <summary><span class="sample sample-wood" aria-hidden="true"></span> General framing &amp; woodwork</summary>
+            <p>We frame small additions and add or remove walls when remodelling. Our custom carpentry includes built-in desks, wood trim, decks and fences.</p>
+          </details>
+          <details>
+            <summary><span class="sample sample-concrete" aria-hidden="true"></span> Concrete &amp; formwork</summary>
+            <p>We build concrete walkways, deck foundations and small slabs. We handle the whole job, from site prep and formwork to pouring and finishing the concrete.</p>
+          </details>
+          <details>
+            <summary><span class="sample sample-drywall" aria-hidden="true"></span> Interior finishes</summary>
+            <p>We take on full room remodels and individual jobs, including flooring, tile, drywall, painting and custom woodwork.</p>
+          </details>
+          <details>
+            <summary><span class="sample sample-siding" aria-hidden="true"></span> Exterior finishes</summary>
+            <p>We install siding, paint exteriors and add custom wood finishes like cedar trim and accent panels.</p>
+          </details>
+          <details>
+            <summary><span class="sample sample-restoration" aria-hidden="true"></span> Restoration</summary>
+            <p>Small-scale restoration jobs.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-log" id="work" aria-labelledby="work-heading">
+      <div class="shell section-grid">
+        <div>
+          <p class="label"><span class="mark" aria-hidden="true"></span> Work log</p>
+          <h2 id="work-heading">From the jobsite</h2>
+        </div>
+        <div class="photo-slot">
+          <p>Project photos coming soon.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="office" id="contact" aria-labelledby="contact-heading">
+      <div class="shell section-grid">
+        <div>
+          <p class="label"><span class="mark" aria-hidden="true"></span> Site office</p>
+          <h2 id="contact-heading">Tell us about your job</h2>
+          <p>Based in Kelowna and taking on small jobs across the Okanagan Valley and surrounding area.</p>
+        </div>
+        <div class="job-note">
+          <h3>What to have handy</h3>
+          <ul>
+            <li>The city or neighbourhood</li>
+            <li>A short description of the work</li>
+            <li>Your rough timeline, measurements, or photos</li>
+          </ul>
+          <p class="contact-note">Contact details coming soon.</p>
+          <button class="button office-guide" type="button" data-open-guide hidden>Ask the site guide</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="yard-footer">
+    <div class="shell footer-inner"><span>Alam Construction Inc. · Kelowna, BC</span><a href="#top">Back to the gate</a></div>
+  </footer>
+
+  <dialog class="guide" id="guide" aria-labelledby="guide-title" aria-describedby="guide-intro">
+    <div class="guide-header">
+      <span class="guide-helmet" aria-hidden="true"></span>
+      <h2 id="guide-title">Site guide</h2>
+      <form method="dialog"><button class="guide-close" type="submit" aria-label="Close site guide" autofocus>×</button></form>
+    </div>
+    <div class="guide-body">
+      <p id="guide-intro">Hey, welcome to the jobsite. What are you working on?</p>
+      <div class="guide-topics" aria-label="Common questions">
+        <button type="button" data-topic="services" aria-pressed="false">What jobs do you take?</button>
+        <button type="button" data-topic="area" aria-pressed="false">Where do you work?</button>
+        <button type="button" data-topic="quote" aria-pressed="false">How do I ask for a quote?</button>
+      </div>
+      <div class="guide-answer" role="status"></div>
+      <a class="guide-next" href="#contact" hidden>Visit the site office</a>
+    </div>
+  </dialog>
+</body>
+</html>
