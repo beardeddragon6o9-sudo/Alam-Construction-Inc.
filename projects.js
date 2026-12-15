@@ -32,12 +32,6 @@ const jobPhotos = Object.fromEntries([
     note: 'The horizontal boards form a tall screen along the side of the deck. The fence steps down near the stairs, opening up the view into the yard.'
   },
   {
-    id: 'loft', label: 'Loft', trade: 'Interior carpentry',
-    title: 'Timber details in the loft',
-    alt: 'Loft bedroom with repeated triangular wood brackets, wood window trim and a railing overlooking the room below',
-    note: 'Follow the triangular wood brackets down both sides of the loft. Their warm finish matches the handrail and the window trim in the room below.'
-  },
-  {
     id: 'living', label: 'Lounge', trade: 'Interior carpentry',
     title: 'Looking out over the living room',
     alt: 'Open loft sitting area with a red sofa, timber brackets and wood railing overlooking a stone fireplace',
@@ -66,7 +60,7 @@ const jobPhotos = Object.fromEntries([
 const projects = [
   { label: 'Backyard deck', views: ['deck'] },
   {
-    label: 'Home tour', views: ['exterior', 'living', 'loft', 'sitting', 'wood-kitchen', 'bedroom'],
+    label: 'Home tour', views: ['exterior', 'living', 'sitting', 'wood-kitchen', 'bedroom'],
     scope: 'Alam worked on this home’s exterior. Inside, the focus is Alam’s woodwork. The exact scope of individual pieces is unconfirmed. Never attribute the whole build, specific furniture, cabinetry or other trades to Alam. These are different views, not a timeline.'
   },
   { label: 'Front porch', views: ['porch'] },

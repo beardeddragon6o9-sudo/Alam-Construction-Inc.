@@ -8,7 +8,7 @@ This is a first-pass local website for a one-person construction company based i
 | --- | --- |
 | Jobsite entrance | Four steel corner fasteners and a gold and cream rendering of Alam’s emblem frame the raised lettering. The worker descends, taps the loose M level and fixes its lower corner. Visitors can replay the installation. Reduced motion leaves the letter in place. |
 | Workbench | Expandable descriptions of general framing and woodwork, concrete and formwork, interior finishes, exterior finishes and small-scale restoration. |
-| Work log | Select a finished project, compare the deck with its earlier view, or browse six photos of one home. |
+| Work log | Select a finished project, compare the deck with its earlier view, or browse five photos of one home. |
 | Site office | The service area and a short list of information to gather before asking for a quote. |
 | Site guide | Three local quick answers and a typed AI chat using the Vercel function in `api/guide.js`. |
 
