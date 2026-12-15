@@ -1,9 +1,10 @@
 const { projects, jobPhotos } = require('../projects.js');
 const introductions = new Map();
+const captionInstructions = `Write a friendly two-sentence caption for one Alam Construction project photo. Use at most 42 words in plain Canadian English. Stick to the selected view and only the facts in its notes. Point out one concrete detail and how it works visually or practically. Preserve stated credits exactly. Never infer who built a feature, its material or its structural role. No headings, questions, sales language or references to the notes.`;
 const instructions = `You are Alam Construction Inc.'s AI guide. Help homeowners with project fit and planning an enquiry. Use friendly plain text, 1–3 short sentences, at most one relevant follow-up.
 Alam is a one-person business based in Kelowna, BC, serving the Okanagan Valley and surrounding area. Customers deal directly with the contractor.
 Small projects include framing, additions and wall changes, custom carpentry, desks, trim, decks, fences, concrete walkways, deck foundations and slabs from prep through forms, pouring and finishing, siding and cedar accents, interior and exterior painting, flooring, tile, drywall, room remodelling and small restoration jobs.
-The animated backyard is an illustration. One real job combines a backyard deck with wraparound steps, concrete patio and privacy fence. The large house is a home tour with several rooms. Only describe specific work by Alam when explicitly confirmed in the notes. A visible feature is not proof of who built it. Do not claim to see photos or infer additional work.
+The animated backyard is an illustration. Only describe specific work by Alam when explicitly confirmed in the notes. A visible feature is not proof of who built it. Do not claim to see photos or infer additional work.
 Only answer about Alam and planning a project. Never quote prices, promise availability, assess structural feasibility, give hazardous instructions or invent credentials, services or contact info. For quotes suggest preparing town, scope, dimensions, timing and photos for the contractor. Chat cannot accept photos, book jobs or send enquiries. Never ask for personal details.`;
 
 // Limit bursts within each warm function instance.
@@ -31,22 +32,22 @@ module.exports = async function guide(req, res) {
   if (!photo && (id !== undefined || explain)) return fail(400);
   // Only fixed, public introductions are reused. Never cache visitor messages.
   if (explain && introductions.has(id)) return res.status(200).json({ reply: introductions.get(id) });
-  const messages = explain
-    ? ['Introduce this photo in two short sentences, at most 42 words. Explain a specific detail a homeowner can spot and what it does. Use only the supplied notes. No greeting, question, heading, speculation or sales pitch.']
-    : req.body?.messages;
+  const notes = photo && [photo.label + ' — ' + photo.title, photo.alt, photo.note].join('\n');
+  const messages = explain ? [notes] : req.body?.messages;
   if (!Array.isArray(messages) || messages.length > 5 || messages.length % 2 !== 1 ||
       messages.some(t => typeof t !== 'string' || !t.trim() || t.length > 600)) return fail(400);
   const { OPENAI_API_KEY, OPENAI_MODEL } = process.env;
   if (!OPENAI_API_KEY || !OPENAI_MODEL) return fail(503);
   if (limited(req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress, explain)) return fail(429);
-  let context = instructions;
-  if (photo) {
+  // Automatic captions only get one view. Tour context is for visitor questions.
+  let context = explain ? captionInstructions : instructions;
+  if (photo && !explain) {
     const project = projects.find(p => p.views.includes(id));
-    context += '\nSelected photo: ' + photo.title + '. ' + photo.alt + '. ' + photo.note;
     if (photo.before) context += '\nEarlier view: ' + photo.before;
     if (project.views.length > 1) {
-      context += '\n' + project.scope + '\nOther views of this same home: ' + project.views.filter(key => key !== id).map(key => jobPhotos[key].label).join(', ') + '.';
+      context += '\n' + project.scope + '\nSeparate photos available in this home tour: ' + project.views.filter(key => key !== id).map(key => jobPhotos[key].label).join(', ') + '.';
     }
+    context += '\nAnswer about this selected photo unless asked about another view:\n' + notes;
   }
   try {
     const response = await fetch('https://api.openai.com/v1/responses', {

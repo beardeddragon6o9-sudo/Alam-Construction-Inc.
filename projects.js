@@ -67,7 +67,7 @@ const projects = [
   { label: 'Backyard deck', views: ['deck'] },
   {
     label: 'Home tour', views: ['exterior', 'living', 'loft', 'sitting', 'wood-kitchen', 'bedroom'],
-    scope: 'Alam worked on this home’s exterior. Inside, the focus is Alam’s woodwork. Describe visible details such as timber brackets, railings and trim in the selected view. The exact scope of individual pieces is unconfirmed. Never attribute the whole build, specific furniture, cabinetry or other trades to Alam. These are different views, not a timeline.'
+    scope: 'Alam worked on this home’s exterior. Inside, the focus is Alam’s woodwork. The exact scope of individual pieces is unconfirmed. Never attribute the whole build, specific furniture, cabinetry or other trades to Alam. These are different views, not a timeline.'
   },
   { label: 'Front porch', views: ['porch'] },
   { label: 'Kitchen', views: ['kitchen'] },
