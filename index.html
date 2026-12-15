@@ -8,6 +8,7 @@
   <title>Alam Construction Inc. | Kelowna &amp; the Okanagan</title>
   <link rel="preload" as="image" href="assets/backyard-lawn.webp">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="projects.js"></script>
   <script defer src="site.js"></script>
 </head>
 <body id="top">
@@ -128,7 +129,7 @@
                   <rect x="673" y="134" width="16" height="18" rx="3" fill="#925929"/>
                   <path d="M692 111Q692 132 666 139" fill="none" stroke-width="5"/>
                   <path d="M692 111Q692 132 666 139" fill="none" stroke="#c4b694" stroke-width="2"/>
-                  <g class="worker-head">
+                  <g class="worker-head"><g id="guide-portrait">
                     <path d="M632 55Q634 39 656 39Q682 39 682 63V75Q680 96 656 96Q631 96 631 75Z" fill="#e3a56a"/>
                     <path d="M674 58V74L680 72V56" fill="#533829"/>
                     <path d="M679 72Q688 66 687 76Q685 83 678 82" fill="#df9960"/>
@@ -141,6 +142,7 @@
                     <path d="M650 49V28Q650 24 655 24H660Q663 24 663 28V49" fill="#ffd261"/>
                     <path d="M635 46Q637 38 643 36" fill="none" stroke="#ffdf89" stroke-width="4"/>
                     <path d="M622 53Q643 50 687 53L689 60H621Q617 57 622 53Z" fill="#ffce55"/>
+                  </g>
                   </g>
                   <path d="M645 105 635 130" stroke-width="23"/>
                   <path d="M645 105 635 130" stroke="#b44c29" stroke-width="18"/>
@@ -245,15 +247,63 @@
     </section>
 
     <section class="work-log" id="work" aria-labelledby="work-heading">
-      <div class="shell section-grid">
-        <div>
-          <p class="label"><span class="mark" aria-hidden="true"></span> Work log</p>
-          <h2 id="work-heading">From the jobsite</h2>
+      <div class="shell">
+        <div class="work-header">
+          <div>
+            <p class="label"><span class="mark" aria-hidden="true"></span> Work log</p>
+            <h2 id="work-heading">From the jobsite</h2>
+          </div>
+          <div class="work-nav" hidden>
+            <span class="work-count"></span>
+            <button type="button" aria-label="Previous project">←</button>
+            <button type="button" aria-label="Next project">→</button>
+          </div>
         </div>
-        <div class="photo-slot">
-          <p>Project photos coming soon.</p>
+        <div class="work-feature">
+          <div class="photo-slot">
+            <div class="job-photo">
+              <img class="finished-photo" loading="lazy" src="assets/projects/deck.webp" alt="Finished deck with wraparound steps and a concrete patio">
+              <div class="photos-nav" role="group" aria-label="Photos of this home" hidden>
+                <button type="button" aria-label="Previous photo">‹</button>
+                <span></span>
+                <button type="button" aria-label="Next photo">›</button>
+              </div>
+              <div class="comparison" hidden>
+                <img class="before-photo" alt="">
+                <span class="divider" aria-hidden="true"><span>↔</span></span>
+                <input type="range" min="0" max="100" value="50" aria-label="Reveal before photo">
+                <button type="button" class="show-before">Before</button>
+                <button type="button" class="show-after">After</button>
+              </div>
+              <button type="button" class="compare" aria-pressed="false" hidden>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1v22M9 5H2v14h7M15 5h7v14h-7"/></svg>
+                <span>Before &amp; after</span>
+              </button>
+              <button type="button" class="zoom-job" aria-label="Enlarge project photo" aria-haspopup="dialog" hidden>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="work-description">
+            <div aria-live="polite" aria-atomic="true">
+              <p class="label job-trade">Decking &amp; concrete</p>
+              <h3 class="job-title">A deck with wraparound steps</h3>
+            </div>
+            <div class="job-guide">
+              <svg viewBox="615 18 81 84" width="42" height="44" stroke="#28251f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <use href="#guide-portrait"/>
+              </svg>
+              <strong>Site guide</strong>
+            </div>
+            <p class="job-note-text" role="status">Wide steps lead from the deck to a concrete patio, with a privacy fence beside the seating area.</p>
+            <button class="ask-job" type="button" aria-haspopup="dialog" aria-controls="guide" hidden>Ask about this project <span aria-hidden="true">↗</span></button>
+          </div>
         </div>
+        <div class="work-thumbs" role="group" aria-label="Choose a project"></div>
       </div>
+      <dialog class="job-view" aria-label="Full project photo">
+        <form method="dialog"><button type="submit" aria-label="Close full photo" autofocus>×</button></form>
+      </dialog>
     </section>
 
     <section class="office" id="contact" aria-labelledby="contact-heading">
@@ -289,6 +339,7 @@
     </div>
     <div class="guide-body">
       <p id="guide-intro">I’m Alam’s AI guide. What are you working on?</p>
+      <p class="guide-project" hidden></p>
       <div class="guide-topics" aria-label="Common questions">
         <button type="button" data-topic="services" aria-pressed="false">What jobs do you take?</button>
         <button type="button" data-topic="area" aria-pressed="false">Where do you work?</button>

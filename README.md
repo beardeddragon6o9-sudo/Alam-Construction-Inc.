@@ -8,13 +8,19 @@ This is a first-pass local website for a one-person construction company based i
 | --- | --- |
 | Jobsite entrance | Four steel corner fasteners and a gold and cream rendering of Alam’s emblem frame the raised lettering. The worker descends, taps the loose M level and fixes its lower corner. Visitors can replay the installation. Reduced motion leaves the letter in place. |
 | Workbench | Expandable descriptions of general framing and woodwork, concrete and formwork, interior finishes, exterior finishes and small-scale restoration. |
-| Work log | Space for actual job photos and captions about the work Alam did. |
+| Work log | Select a finished project, compare the deck with its earlier view, or browse six photos of one home. |
 | Site office | The service area and a short list of information to gather before asking for a quote. |
 | Site guide | Three local quick answers and a typed AI chat using the Vercel function in `api/guide.js`. |
 
-The work log needs client photos. The site office needs the client's preferred contact method.
+The site office needs the client's preferred contact method.
 
-Set `OPENAI_API_KEY` and `OPENAI_MODEL` (for example `gpt-6-luna`) in Vercel and redeploy. Local static previews support quick answers only. The chat sends the current question and up to two previous typed exchanges to OpenAI. It does not deliver enquiries. The burst limit is per running instance, so use platform rate limits for a site-wide policy.
+Set `OPENAI_API_KEY` and `OPENAI_MODEL` (for example `gpt-6-luna`) in Vercel and redeploy. Local static previews support the gallery, project notes and quick answers. The chat sends the current question, selected project notes when applicable, and up to two previous typed exchanges to OpenAI. It does not deliver enquiries. The burst limit is per running instance, so use platform rate limits for a site-wide policy.
+
+## Project photos
+
+`projects.js` holds the photo notes and groups related views together. Keep confirmed work separate from visual observations. The guide uses these notes for automatic explanations and follow-up questions. It does not upload the images to OpenAI. Comparison photos use a fixed caption. The other views use the local text while waiting for an explanation or if the API is unavailable.
+
+Use metadata-free WebP files in `assets/projects/`. Each photo needs `<id>.webp`, and the first view of each project also needs `<id>-thumb.webp`. Keep the porch house number blurred in both sizes. To add a comparison, supply `<id>-before.webp` and a `before` description for the matching entry.
 
 ## Backyard renovation
 

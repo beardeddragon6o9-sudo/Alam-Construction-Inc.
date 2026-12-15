@@ -1,19 +1,22 @@
+const { projects, jobPhotos } = require('../projects.js');
+const introductions = new Map();
 const instructions = `You are Alam Construction Inc.'s AI guide. Help homeowners with project fit and planning an enquiry. Use friendly plain text, 1–3 short sentences, at most one relevant follow-up.
 Alam is a one-person business based in Kelowna, BC, serving the Okanagan Valley and surrounding area. Customers deal directly with the contractor.
 Small projects include framing, additions and wall changes, custom carpentry, desks, trim, decks, fences, concrete walkways, deck foundations and slabs from prep through forms, pouring and finishing, siding and cedar accents, interior and exterior painting, flooring, tile, drywall, room remodelling and small restoration jobs.
-The animated backyard is an illustration. One real job combines a backyard deck with wraparound steps, concrete patio and privacy fence. The large house project was exterior work only. Do not claim to see photos or infer additional work.
+The animated backyard is an illustration. One real job combines a backyard deck with wraparound steps, concrete patio and privacy fence. The large house is a home tour with several rooms. Only describe specific work by Alam when explicitly confirmed in the notes. A visible feature is not proof of who built it. Do not claim to see photos or infer additional work.
 Only answer about Alam and planning a project. Never quote prices, promise availability, assess structural feasibility, give hazardous instructions or invent credentials, services or contact info. For quotes suggest preparing town, scope, dimensions, timing and photos for the contractor. Chat cannot accept photos, book jobs or send enquiries. Never ask for personal details.`;
 
 // Limit bursts within each warm function instance.
 const visits = new Map();
-function limited(ip) {
+function limited(ip, explain) {
   const now = Date.now();
   for (const [key, v] of visits) if (v.until <= now) visits.delete(key);
   if (!visits.has(ip)) {
     if (visits.size >= 500) return true;
-    visits.set(ip, { count: 0, until: now + 60000 });
+    visits.set(ip, { questions: 0, captions: 0, until: now + 60000 });
   }
-  return ++visits.get(ip).count > 10;
+  // Browsing a whole gallery should still leave room for questions.
+  return ++visits.get(ip)[explain ? 'captions' : 'questions'] > 10;
 }
 
 module.exports = async function guide(req, res) {
@@ -22,19 +25,36 @@ module.exports = async function guide(req, res) {
   if (req.method !== 'POST') return fail(405);
   if (req.headers['sec-fetch-site'] === 'cross-site') return fail(403);
   if (req.headers['content-type']?.split(';')[0] !== 'application/json') return fail(415);
-  const messages = req.body?.messages;
+  const id = req.body?.photo;
+  const photo = typeof id === 'string' && Object.hasOwn(jobPhotos, id) ? jobPhotos[id] : null;
+  const explain = req.body?.explain === true;
+  if (!photo && (id !== undefined || explain)) return fail(400);
+  // Only fixed, public introductions are reused. Never cache visitor messages.
+  if (explain && introductions.has(id)) return res.status(200).json({ reply: introductions.get(id) });
+  const messages = explain
+    ? ['Introduce this photo in two short sentences, at most 42 words. Explain a specific detail a homeowner can spot and what it does. Use only the supplied notes. No greeting, question, heading, speculation or sales pitch.']
+    : req.body?.messages;
   if (!Array.isArray(messages) || messages.length > 5 || messages.length % 2 !== 1 ||
       messages.some(t => typeof t !== 'string' || !t.trim() || t.length > 600)) return fail(400);
   const { OPENAI_API_KEY, OPENAI_MODEL } = process.env;
   if (!OPENAI_API_KEY || !OPENAI_MODEL) return fail(503);
-  if (limited(req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress)) return fail(429);
+  if (limited(req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress, explain)) return fail(429);
+  let context = instructions;
+  if (photo) {
+    const project = projects.find(p => p.views.includes(id));
+    context += '\nSelected photo: ' + photo.title + '. ' + photo.alt + '. ' + photo.note;
+    if (photo.before) context += '\nEarlier view: ' + photo.before;
+    if (project.views.length > 1) {
+      context += '\n' + project.scope + '\nOther views of this same home: ' + project.views.filter(key => key !== id).map(key => jobPhotos[key].label).join(', ') + '.';
+    }
+  }
   try {
     const response = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + OPENAI_API_KEY.trim(), 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(15000),
       body: JSON.stringify({
-        model: OPENAI_MODEL.trim(), instructions, store: false, max_output_tokens: 200,
+        model: OPENAI_MODEL.trim(), instructions: context, store: false, max_output_tokens: 200,
         reasoning: { effort: 'none' },
         input: messages.map((content, i) => ({ role: i % 2 ? 'assistant' : 'user', content }))
       })
@@ -45,6 +65,7 @@ module.exports = async function guide(req, res) {
       console.warn('Guide provider error', response.status, data.error?.code);
       return fail(502);
     }
+    if (explain) introductions.set(id, reply);
     return res.status(200).json({ reply });
   } catch {
     return fail(502);

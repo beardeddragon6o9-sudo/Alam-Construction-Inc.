@@ -105,7 +105,7 @@ const responses = {
 
 document.querySelectorAll('[data-open-guide]').forEach((button) => {
   button.hidden = false;
-  button.addEventListener('click', () => guide.showModal());
+  button.addEventListener('click', () => openGuide());
 });
 
 topics.forEach((button) => {
@@ -123,7 +123,26 @@ officeLink.addEventListener('click', () => guide.close());
 const form = guide.querySelector('.guide-form');
 const field = form.querySelector('input');
 const send = form.querySelector('button');
-const historyTurns = [];
+let historyTurns = [];
+let guidePhoto;
+const guideProject = guide.querySelector('.guide-project');
+
+function openGuide(photo) {
+  if (guidePhoto !== photo) {
+    guidePhoto = photo;
+    historyTurns = [];
+    answer.replaceChildren();
+    officeLink.hidden = true;
+    topics.forEach(button => button.setAttribute('aria-pressed', 'false'));
+    guideProject.hidden = !photo;
+    guideProject.textContent = photo?.title || '';
+    guide.querySelector('#guide-intro').textContent = photo
+      ? 'I’m Alam’s AI guide. What would you like to know about this project?'
+      : 'I’m Alam’s AI guide. What are you working on?';
+    if (photo) addLine(description.textContent);
+  }
+  guide.showModal();
+}
 function addLine(text, type = 'reply') {
   const line = document.createElement('p');
   line.className = type;
@@ -147,11 +166,12 @@ form.addEventListener('submit', async event => {
   });
   addLine(question, 'question');
   const pending = addLine('Thinking…');
+  const thread = historyTurns;
   try {
     const result = await fetch('/api/guide', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: [...historyTurns, question] }),
+      body: JSON.stringify({ messages: [...thread, question], photo: guidePhoto?.id }),
       signal: AbortSignal.timeout(22000)
     });
     if (result.status === 429) {
@@ -162,8 +182,8 @@ form.addEventListener('submit', async event => {
     const { reply } = await result.json();
     if (!reply) throw new Error();
     pending.textContent = reply;
-    historyTurns.push(question, reply.slice(0, 600));
-    if (historyTurns.length > 4) historyTurns.splice(0, 2);
+    thread.push(question, reply.slice(0, 600));
+    if (thread.length > 4) thread.splice(0, 2);
   } catch {
     pending.textContent = 'Chat is unavailable right now. The quick answers above still work.';
   } finally {
@@ -173,3 +193,135 @@ form.addEventListener('submit', async event => {
     if (guide.open) guide.scrollTop = guide.scrollHeight;
   }
 });
+
+// Work log. Project arrows change jobs. The smaller arrows stay within one home.
+const work = document.querySelector('#work');
+const photoSlot = work.querySelector('.photo-slot');
+const frame = work.querySelector('.job-photo');
+const viewer = work.querySelector('.job-view');
+const zoom = work.querySelector('.zoom-job');
+const finishedPhoto = work.querySelector('.finished-photo');
+const beforePhoto = work.querySelector('.before-photo');
+const compare = work.querySelector('.compare');
+const comparison = work.querySelector('.comparison');
+const reveal = comparison.querySelector('input');
+const nav = work.querySelector('.work-nav');
+const photoNav = work.querySelector('.photos-nav');
+const thumbs = work.querySelector('.work-thumbs');
+const description = work.querySelector('.job-note-text');
+const askJob = work.querySelector('.ask-job');
+const captions = new Map();
+let projectIndex = 0;
+let viewIndex = 0;
+let currentPhoto;
+let explainTimer;
+
+function setReveal(value) {
+  reveal.value = value;
+  reveal.setAttribute('aria-valuetext', value + '% before, ' + (100 - value) + '% after');
+  comparison.style.setProperty('--reveal', value + '%');
+}
+
+function showComparison(open) {
+  if (open) {
+    beforePhoto.src = 'assets/projects/' + currentPhoto.id + '-before.webp';
+    beforePhoto.alt = currentPhoto.before;
+    setReveal(50);
+  }
+  comparison.hidden = !open;
+  compare.setAttribute('aria-pressed', String(open));
+  compare.querySelector('span').textContent = open ? 'Show finished' : 'Before & after';
+  if (open) reveal.focus({ preventScroll: true });
+}
+
+compare.addEventListener('click', () => showComparison(comparison.hidden));
+reveal.addEventListener('input', () => setReveal(reveal.valueAsNumber));
+work.querySelector('.show-before').addEventListener('click', () => setReveal(100));
+work.querySelector('.show-after').addEventListener('click', () => setReveal(0));
+
+zoom.addEventListener('click', () => {
+  viewer.append(frame);
+  viewer.showModal();
+});
+viewer.addEventListener('close', () => {
+  photoSlot.append(frame);
+  zoom.focus({ preventScroll: true });
+});
+
+// Only the photo ID goes to the guide. Keep a local note for static previews and outages.
+async function explainPhoto(photo) {
+  try {
+    const result = await fetch('/api/guide', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ explain: true, photo: photo.id }),
+      signal: AbortSignal.timeout(6500)
+    });
+    if (result.ok) return (await result.json()).reply || photo.note;
+  } catch {
+    // Fall back to the approved project details.
+  }
+  return photo.note;
+}
+
+function describePhoto(photo) {
+  clearTimeout(explainTimer);
+  description.textContent = photo.note;
+  // The deck's comparison has a fixed caption. No request on initial page load.
+  if (photo.before || location.protocol === 'file:') return;
+  explainTimer = setTimeout(async () => {
+    if (!captions.has(photo.id)) captions.set(photo.id, explainPhoto(photo));
+    const text = await captions.get(photo.id);
+    if (currentPhoto === photo) description.textContent = text;
+  }, 250);
+}
+
+function selectProject(index, view = 0) {
+  projectIndex = (index + projects.length) % projects.length;
+  const project = projects[projectIndex];
+  viewIndex = (view + project.views.length) % project.views.length;
+  currentPhoto = jobPhotos[project.views[viewIndex]];
+  showComparison(false);
+  compare.hidden = !currentPhoto.before;
+  photoNav.hidden = project.views.length === 1;
+  photoNav.querySelector('span').textContent = currentPhoto.label + ' · ' + (viewIndex + 1) + ' / ' + project.views.length;
+  finishedPhoto.src = 'assets/projects/' + currentPhoto.id + '.webp';
+  finishedPhoto.alt = currentPhoto.alt;
+  work.querySelector('.job-trade').textContent = currentPhoto.trade;
+  work.querySelector('.job-title').textContent = currentPhoto.title;
+  work.querySelector('.work-count').textContent = [projectIndex + 1, projects.length].map(n => String(n).padStart(2, '0')).join(' / ');
+  Array.from(thumbs.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === projectIndex)));
+  describePhoto(currentPhoto);
+}
+
+projects.forEach((project, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  const img = document.createElement('img');
+  img.loading = 'lazy';
+  img.alt = '';
+  img.src = 'assets/projects/' + project.views[0] + '-thumb.webp';
+  const count = project.views.length;
+  button.append(img, project.label + (count > 1 ? ' · ' + count : ''));
+  button.addEventListener('click', () => {
+    selectProject(index);
+    if (photoSlot.getBoundingClientRect().top < 0) photoSlot.scrollIntoView({ block: 'start' });
+  });
+  thumbs.append(button);
+});
+nav.querySelectorAll('button').forEach((button, i) => button.addEventListener('click', () => selectProject(projectIndex + (i ? 1 : -1))));
+photoNav.querySelectorAll('button').forEach((button, i) => button.addEventListener('click', () => selectProject(projectIndex, viewIndex + (i ? 1 : -1))));
+viewer.addEventListener('keydown', event => {
+  if (photoNav.hidden || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  selectProject(projectIndex, viewIndex + (event.key === 'ArrowRight' ? 1 : -1));
+});
+askJob.addEventListener('click', () => openGuide(currentPhoto));
+// This part of the page has its own guide. Keep the floating button off the photos.
+const guideToggle = document.querySelector('.guide-toggle');
+const workObserver = new IntersectionObserver(([entry]) => {
+  guideToggle.hidden = entry.isIntersecting;
+}, { rootMargin: '0px 0px -80px 0px' });
+workObserver.observe(work);
+nav.hidden = zoom.hidden = askJob.hidden = false;
+selectProject(0);
