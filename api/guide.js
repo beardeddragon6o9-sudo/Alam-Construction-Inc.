@@ -30,6 +30,7 @@ module.exports = async function guide(req, res) {
   const photo = typeof id === 'string' && Object.hasOwn(jobPhotos, id) ? jobPhotos[id] : null;
   const explain = req.body?.explain === true;
   if (!photo && (id !== undefined || explain)) return fail(400);
+  if (explain && photo.fixedCaption) return res.status(200).json({ reply: photo.note });
   // Only fixed, public introductions are reused. Never cache visitor messages.
   if (explain && introductions.has(id)) return res.status(200).json({ reply: introductions.get(id) });
   const notes = photo && [photo.label + ' — ' + photo.title, photo.alt, photo.note].join('\n');

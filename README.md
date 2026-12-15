@@ -18,7 +18,7 @@ Set `OPENAI_API_KEY` and `OPENAI_MODEL` (for example `gpt-6-luna`) in Vercel and
 
 ## Project photos
 
-`projects.js` holds the photo notes and groups related views together. Keep confirmed work separate from visual observations. The guide uses these notes for automatic explanations and follow-up questions. It does not upload the images to OpenAI. Comparison photos use a fixed caption. The other views use the local text while waiting for an explanation or if the API is unavailable.
+`projects.js` holds the photo notes and groups related views together. Keep confirmed work separate from visual observations. The guide uses these notes for automatic explanations and follow-up questions. It does not upload the images to OpenAI. Comparison photos and photos with `fixedCaption: true` keep the exact wording of their notes. The other views use the local text while waiting for an explanation or if the API is unavailable.
 
 Use metadata-free WebP files in `assets/projects/`. Each photo needs `<id>.webp`, and the first view of each project also needs `<id>-thumb.webp`. Keep the porch house number blurred in both sizes. To add a comparison, supply `<id>-before.webp` and a `before` description for the matching entry.
 

@@ -267,8 +267,7 @@ async function explainPhoto(photo) {
 function describePhoto(photo) {
   clearTimeout(explainTimer);
   description.textContent = captions.get(photo.id) || photo.note;
-  // The deck's comparison has a fixed caption. No request on initial page load.
-  if (photo.before || captions.has(photo.id) || location.protocol === 'file:') return;
+  if (photo.before || photo.fixedCaption || captions.has(photo.id) || location.protocol === 'file:') return;
   explainTimer = setTimeout(async () => {
     // Reserve this ID while the request is in flight, even if the visitor switches views.
     captions.set(photo.id, photo.note);
