@@ -288,14 +288,19 @@
       <form method="dialog"><button class="guide-close" type="submit" aria-label="Close site guide" autofocus>×</button></form>
     </div>
     <div class="guide-body">
-      <p id="guide-intro">Hey, welcome to the jobsite. What are you working on?</p>
+      <p id="guide-intro">I’m Alam’s AI guide. What are you working on?</p>
       <div class="guide-topics" aria-label="Common questions">
         <button type="button" data-topic="services" aria-pressed="false">What jobs do you take?</button>
         <button type="button" data-topic="area" aria-pressed="false">Where do you work?</button>
         <button type="button" data-topic="quote" aria-pressed="false">How do I ask for a quote?</button>
       </div>
-      <div class="guide-answer" role="status"></div>
+      <div class="guide-answer" role="log" aria-label="Conversation"></div>
       <a class="guide-next" href="#contact" hidden>Visit the site office</a>
+      <form class="guide-form">
+        <input aria-label="Ask about your project" placeholder="Ask about your project…" maxlength="600" required autocomplete="off">
+        <button class="button" type="submit">Send</button>
+      </form>
+      <small>Questions go to OpenAI, not the contractor. Please leave out personal details.</small>
     </div>
   </dialog>
 </body>

@@ -10,9 +10,11 @@ This is a first-pass local website for a one-person construction company based i
 | Workbench | Expandable descriptions of general framing and woodwork, concrete and formwork, interior finishes, exterior finishes and small-scale restoration. |
 | Work log | Space for actual job photos and captions about the work Alam did. |
 | Site office | The service area and a short list of information to gather before asking for a quote. |
-| Site guide | The helmeted mascot answers three common questions with scripted copy in this prototype. |
+| Site guide | Three local quick answers and a typed AI chat using the Vercel function in `api/guide.js`. |
 
-The work log needs client photos. The site office needs the client's preferred contact method. A live chat integration can reuse the site guide once the chatbot framework and its server-side connection are available.
+The work log needs client photos. The site office needs the client's preferred contact method.
+
+Set `OPENAI_API_KEY` and `OPENAI_MODEL` (for example `gpt-6-luna`) in Vercel and redeploy. Local static previews support quick answers only. The chat sends the current question and up to two previous typed exchanges to OpenAI. It does not deliver enquiries. The burst limit is per running instance, so use platform rate limits for a site-wide policy.
 
 ## Backyard renovation
 

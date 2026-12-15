@@ -112,9 +112,64 @@ topics.forEach((button) => {
   button.addEventListener('click', () => {
     const topic = button.dataset.topic;
     topics.forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
-    answer.textContent = responses[topic];
+    addLine(button.textContent, 'question');
+    addLine(responses[topic]);
     officeLink.hidden = topic !== 'quote';
   });
 });
 
 officeLink.addEventListener('click', () => guide.close());
+
+const form = guide.querySelector('.guide-form');
+const field = form.querySelector('input');
+const send = form.querySelector('button');
+const historyTurns = [];
+function addLine(text, type = 'reply') {
+  const line = document.createElement('p');
+  line.className = type;
+  line.textContent = text;
+  answer.append(line);
+  answer.scrollTop = answer.scrollHeight;
+  if (guide.open) guide.scrollTop = guide.scrollHeight;
+  return line;
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const question = field.value.trim();
+  if (!question || send.disabled) return;
+  field.value = '';
+  officeLink.hidden = true;
+  send.disabled = true;
+  topics.forEach(button => {
+    button.disabled = true;
+    button.setAttribute('aria-pressed', 'false');
+  });
+  addLine(question, 'question');
+  const pending = addLine('Thinking…');
+  try {
+    const result = await fetch('/api/guide', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [...historyTurns, question] }),
+      signal: AbortSignal.timeout(22000)
+    });
+    if (result.status === 429) {
+      pending.textContent = 'Please wait a minute before asking another question.';
+      return;
+    }
+    if (!result.ok) throw new Error();
+    const { reply } = await result.json();
+    if (!reply) throw new Error();
+    pending.textContent = reply;
+    historyTurns.push(question, reply.slice(0, 600));
+    if (historyTurns.length > 4) historyTurns.splice(0, 2);
+  } catch {
+    pending.textContent = 'Chat is unavailable right now. The quick answers above still work.';
+  } finally {
+    send.disabled = false;
+    topics.forEach(button => { button.disabled = false; });
+    answer.scrollTop = answer.scrollHeight;
+    if (guide.open) guide.scrollTop = guide.scrollHeight;
+  }
+});

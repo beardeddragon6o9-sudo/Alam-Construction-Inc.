@@ -327,7 +327,14 @@ html:has(.full-yard[open]) { overflow: hidden; }
 .guide-topics { display: grid; gap: .45rem; margin-top: .85rem; }
 .guide-topics button { padding: .5rem .65rem; border: 1px solid #ac9872; border-radius: .15rem; background: #f8f1de; color: var(--ink); text-align: left; }
 .guide-topics button:hover, .guide-topics button[aria-pressed="true"] { background: #ffd780; }
-.guide-answer:not(:empty) { margin-top: .85rem; padding: .65rem .75rem; border-left: 3px solid #987237; background: #ffffff63; }
+.guide-answer:not(:empty) { display: grid; gap: .65rem; max-height: min(30dvh, 17rem); overflow-y: auto; margin-top: .85rem; overflow-wrap: anywhere; }
+.guide-answer p { padding: .55rem .7rem; }
+.guide-answer .reply { border-left: 3px solid #987237; background: #ffffff80; }
+.guide-answer .question { justify-self: end; background: #ded8c9; }
+.guide-form { display: flex; gap: .45rem; margin: 1rem 0 .45rem; }
+.guide-form input { flex: 1; min-width: 0; padding: .5rem; border: 1px solid #948975; border-radius: .15rem; font: inherit; color: var(--ink); }
+.guide button:disabled { cursor: wait; opacity: .65; }
+.guide-body small { display: block; line-height: 1.35; color: #544e41; }
 .guide-next { display: inline-block; margin-top: .6rem; font-weight: 750; text-underline-offset: .2em; }
 
 @media (min-width: 60rem) and (max-width: 66rem) {
