@@ -10,11 +10,11 @@ This is a first-pass local website for a one-person construction company based i
 | Workbench | Expandable descriptions of general framing and woodwork, concrete and formwork, interior finishes, exterior finishes and small-scale restoration. |
 | Work log | Select a finished project, compare the deck with its earlier view, or browse five photos of one home. |
 | Site office | The service area and a short list of information to gather before asking for a quote. |
-| Site guide | Three local quick answers and a typed AI chat using the Vercel function in `api/guide.js`. |
+| Site guide | The builder invites visitors to chat after he finishes the sign. His speech bubbles offer three quick answers and AI replies from `api/guide.js`. |
 
 The site office needs the client's preferred contact method.
 
-Set `OPENAI_API_KEY` and `OPENAI_MODEL` (for example `gpt-6-luna`) in Vercel and redeploy. Local static previews support the gallery, project notes and quick answers. The chat sends the current question, selected project notes when applicable, and up to two previous typed exchanges to OpenAI. It does not deliver enquiries. The burst limit is per running instance, so use platform rate limits for a site-wide policy.
+Set `OPENAI_API_KEY` and `OPENAI_MODEL` (for example `gpt-6-luna`) in Vercel and redeploy. Local static previews support the gallery, project notes and quick answers. Typing and sending a question shares it, selected project notes when applicable, and up to two previous exchanges (including quick answers) with OpenAI. It does not deliver enquiries. The burst limit is per running instance, so use platform rate limits for a site-wide policy.
 
 ## Project photos
 

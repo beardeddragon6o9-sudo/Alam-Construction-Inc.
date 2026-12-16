@@ -169,6 +169,9 @@
               </g>
             </svg>
           </h1>
+          <button type="button" class="sign-ask speech" data-open-guide aria-haspopup="dialog" aria-controls="guide" hidden>
+            Got a question? <span aria-hidden="true">↗</span>
+          </button>
         </div>
         <div class="yard-copy">
           <p class="label yard-label">Kelowna · Okanagan Valley &amp; surrounding area</p>
@@ -210,7 +213,8 @@
 
     <div class="guide-dock">
       <button class="guide-toggle" type="button" aria-haspopup="dialog" aria-controls="guide" data-open-guide hidden>
-        <span class="guide-helmet" aria-hidden="true"></span> Site guide
+        <span class="speech">Ask me <span aria-hidden="true">↗</span></span>
+        <svg class="builder-face" viewBox="615 18 81 84" aria-hidden="true"><use href="#guide-portrait"/></svg>
       </button>
     </div>
 
@@ -290,13 +294,10 @@
               <h3 class="job-title">A deck with wraparound steps</h3>
             </div>
             <div class="job-guide">
-              <svg viewBox="615 18 81 84" width="42" height="44" stroke="#28251f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <use href="#guide-portrait"/>
-              </svg>
-              <strong>Site guide</strong>
+              <svg class="builder-face" viewBox="615 18 81 84" aria-hidden="true"><use href="#guide-portrait"/></svg>
+              <p class="job-note-text speech" role="status">Wide steps lead from the deck to a concrete patio, with a privacy fence beside the seating area.</p>
             </div>
-            <p class="job-note-text" role="status">Wide steps lead from the deck to a concrete patio, with a privacy fence beside the seating area.</p>
-            <button class="ask-job" type="button" aria-haspopup="dialog" aria-controls="guide" hidden>Ask about this project <span aria-hidden="true">↗</span></button>
+            <button class="ask-job" type="button" aria-haspopup="dialog" aria-controls="guide" hidden>Ask me about this project <span aria-hidden="true">↗</span></button>
           </div>
         </div>
         <div class="work-thumbs" role="group" aria-label="Choose a project"></div>
@@ -331,27 +332,50 @@
     <div class="shell footer-inner"><span>Alam Construction Inc. · Kelowna, BC</span><a href="#top">Back to the gate</a></div>
   </footer>
 
-  <dialog class="guide" id="guide" aria-labelledby="guide-title" aria-describedby="guide-intro">
+  <dialog class="guide" id="guide" aria-labelledby="guide-title">
     <div class="guide-header">
-      <span class="guide-helmet" aria-hidden="true"></span>
-      <h2 id="guide-title">Site guide</h2>
+      <h2 id="guide-title">Alam’s site guide</h2>
+      <span>AI</span>
       <form method="dialog"><button class="guide-close" type="submit" aria-label="Close site guide" autofocus>×</button></form>
     </div>
     <div class="guide-body">
-      <p id="guide-intro">I’m Alam’s AI guide. What are you working on?</p>
       <p class="guide-project" hidden></p>
-      <div class="guide-topics" aria-label="Common questions">
-        <button type="button" data-topic="services" aria-pressed="false">What jobs do you take?</button>
-        <button type="button" data-topic="area" aria-pressed="false">Where do you work?</button>
-        <button type="button" data-topic="quote" aria-pressed="false">How do I ask for a quote?</button>
+      <div class="guide-welcome">
+        <svg class="builder-face" viewBox="0 0 115 117" aria-hidden="true">
+          <g fill="#c65c34">
+            <path d="M39 72Q18 72 15 92L13 105Q44 121 79 105L77 91Q74 72 55 72Z"/>
+            <path d="M33 75L46 91 59 75" fill="#344443"/>
+            <path d="M25 78 34 104M67 78 58 104" stroke="#ffce55" stroke-width="8"/>
+            <path d="M25 78 34 104M67 78 58 104" stroke-width="4"/>
+            <path d="M31 95H61V111Q45 115 31 111Z" fill="#435751"/>
+            <path d="M35 101H57" stroke="#f7dc9f" stroke-width="1.7"/>
+            <g class="wave">
+              <path d="M70 82Q78 91 82 74L98 81Q93 114 72 103L66 99"/>
+              <path d="M82 79L98 85" stroke="#ffce55" stroke-width="5"/>
+              <path d="M82 75Q75 68 75 56Q77 51 81 57L84 61 83 46Q86 41 89 47L91 55 94 41Q98 37 100 43L98 56 103 46Q109 43 109 50L104 62 109 57Q114 56 113 62L98 81Z" fill="#f2b554"/>
+              <path d="M83 61Q93 63 91 71" fill="none" stroke="#985325"/>
+            </g>
+          </g>
+          <use href="#guide-portrait" transform="translate(701 -19) scale(-1 1)"/>
+        </svg>
+        <p class="speech" id="guide-intro">Hey there! What project do you have in mind?</p>
+      </div>
+      <div class="guide-topics" role="group" aria-label="Common questions">
+        <button type="button" data-topic="services">What jobs do you take?</button>
+        <button type="button" data-topic="area">Where do you work?</button>
+        <button type="button" data-topic="quote">How do I get a quote?</button>
       </div>
       <div class="guide-answer" role="log" aria-label="Conversation"></div>
       <a class="guide-next" href="#contact" hidden>Visit the site office</a>
+    </div>
+    <div class="guide-footer">
       <form class="guide-form">
-        <input aria-label="Ask about your project" placeholder="Ask about your project…" maxlength="600" required autocomplete="off">
-        <button class="button" type="submit">Send</button>
+        <input aria-label="Ask about your project" placeholder="Ask me a question…" maxlength="600" required autocomplete="off">
+        <button type="submit" aria-label="Send message">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </button>
       </form>
-      <small>Questions go to OpenAI, not the contractor. Please leave out personal details.</small>
+      <small>This AI chat uses OpenAI. Please leave out personal details. Messages don’t reach the contractor.</small>
     </div>
   </dialog>
 </body>

@@ -96,25 +96,30 @@ updateBuild();
 const guide = document.querySelector('#guide');
 const officeLink = guide.querySelector('.guide-next');
 const answer = guide.querySelector('.guide-answer');
+const transcript = guide.querySelector('.guide-body');
+const intro = guide.querySelector('#guide-intro');
+const greeting = intro.textContent;
+const builderFace = document.querySelector('.guide-toggle .builder-face');
+const signAsk = document.querySelector('.sign-ask');
 const topics = Array.from(guide.querySelectorAll('[data-topic]'));
 const responses = {
-  services: 'We take on small renovations and restoration jobs inside and out. We frame additions, build decks and fences, pour walkways and slabs, and handle custom woodwork, siding, flooring, tile, drywall and painting.',
-  area: 'Alam is based in Kelowna and works across the Okanagan Valley and surrounding area.',
-  quote: 'Have your location, a short description, and a rough timeline ready. Measurements or photos can help when you reach out.'
+  services: 'Alam takes on smaller jobs inside and out, from fixing drywall to building a deck or pouring a walkway. What are you hoping to change?',
+  area: 'Alam is based in Kelowna and works throughout the Okanagan Valley and nearby communities.',
+  quote: 'Start with what you’d like to change, where the job is and when you’d like it done. A few photos or rough measurements can help Alam picture the job.'
 };
 
 document.querySelectorAll('[data-open-guide]').forEach((button) => {
   button.hidden = false;
-  button.addEventListener('click', () => openGuide());
+  button.addEventListener('click', () => openGuide(undefined, button === signAsk));
 });
 
 topics.forEach((button) => {
   button.addEventListener('click', () => {
     const topic = button.dataset.topic;
-    topics.forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
+    officeLink.hidden = topic !== 'quote';
     addLine(button.textContent, 'question');
     addLine(responses[topic]);
-    officeLink.hidden = topic !== 'quote';
+    rememberExchange(historyTurns, button.textContent, responses[topic]);
   });
 });
 
@@ -127,29 +132,72 @@ let historyTurns = [];
 let guidePhoto;
 const guideProject = guide.querySelector('.guide-project');
 
-function openGuide(photo) {
+// Expand the builder's invitation in place when the screen has room beside him.
+function positionAtSign() {
+  const anchor = signAsk.getBoundingClientRect();
+  const fits = anchor.left > sign.getBoundingClientRect().right &&
+    anchor.left + guide.offsetWidth + 16 < window.innerWidth &&
+    anchor.top >= 16 && anchor.top + 380 < window.innerHeight;
+  guide.classList.toggle('at-sign', fits);
+  if (fits) {
+    guide.style.setProperty('--guide-left', anchor.left + 'px');
+    guide.style.setProperty('--guide-top', anchor.top + 'px');
+  }
+}
+
+function openGuide(photo, fromSign = false) {
   if (guidePhoto !== photo) {
     guidePhoto = photo;
     historyTurns = [];
     answer.replaceChildren();
     officeLink.hidden = true;
-    topics.forEach(button => button.setAttribute('aria-pressed', 'false'));
     guideProject.hidden = !photo;
     guideProject.textContent = photo?.title || '';
-    guide.querySelector('#guide-intro').textContent = photo
-      ? 'I’m Alam’s AI guide. What would you like to know about this project?'
-      : 'I’m Alam’s AI guide. What are you working on?';
-    if (photo) addLine(description.textContent);
+    intro.textContent = photo ? description.textContent : greeting;
+    field.value = '';
   }
   guide.showModal();
+  if (fromSign) {
+    positionAtSign();
+    window.addEventListener('resize', positionAtSign);
+  }
+  if (answer.childElementCount) showLatest();
+  else transcript.scrollTop = 0;
 }
+
+guide.addEventListener('close', () => {
+  window.removeEventListener('resize', positionAtSign);
+  guide.classList.remove('at-sign');
+});
+
+guide.addEventListener('click', event => {
+  if (event.target !== guide) return;
+  const box = guide.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) guide.close();
+});
+
+function showLatest() {
+  transcript.scrollTop = transcript.scrollHeight;
+}
+
+function rememberExchange(thread, question, reply) {
+  thread.push(question, reply.slice(0, 600));
+  if (thread.length > 4) thread.splice(0, 2);
+}
+
 function addLine(text, type = 'reply') {
+  const row = document.createElement('div');
+  row.className = type;
   const line = document.createElement('p');
-  line.className = type;
+  if (type === 'reply') {
+    row.append(builderFace.cloneNode(true));
+    line.className = 'speech';
+  }
   line.textContent = text;
-  answer.append(line);
-  answer.scrollTop = answer.scrollHeight;
-  if (guide.open) guide.scrollTop = guide.scrollHeight;
+  row.append(line);
+  answer.append(row);
+  showLatest();
   return line;
 }
 
@@ -160,12 +208,13 @@ form.addEventListener('submit', async event => {
   field.value = '';
   officeLink.hidden = true;
   send.disabled = true;
-  topics.forEach(button => {
-    button.disabled = true;
-    button.setAttribute('aria-pressed', 'false');
-  });
+  topics.forEach(button => { button.disabled = true; });
   addLine(question, 'question');
-  const pending = addLine('Thinking…');
+  const pending = addLine('');
+  pending.classList.add('typing');
+  pending.setAttribute('aria-label', 'Writing a reply');
+  for (let i = 0; i < 3; i++) pending.append(document.createElement('span'));
+  field.focus({ preventScroll: true });
   const thread = historyTurns;
   try {
     const result = await fetch('/api/guide', {
@@ -182,15 +231,15 @@ form.addEventListener('submit', async event => {
     const { reply } = await result.json();
     if (!reply) throw new Error();
     pending.textContent = reply;
-    thread.push(question, reply.slice(0, 600));
-    if (thread.length > 4) thread.splice(0, 2);
+    rememberExchange(thread, question, reply);
   } catch {
-    pending.textContent = 'Chat is unavailable right now. The quick answers above still work.';
+    pending.textContent = 'I couldn’t connect just now. Try again in a moment, or pick one of the questions above.';
   } finally {
+    pending.classList.remove('typing');
+    pending.removeAttribute('aria-label');
     send.disabled = false;
     topics.forEach(button => { button.disabled = false; });
-    answer.scrollTop = answer.scrollHeight;
-    if (guide.open) guide.scrollTop = guide.scrollHeight;
+    if (thread === historyTurns) showLatest();
   }
 });
 
@@ -318,11 +367,17 @@ viewer.addEventListener('keydown', event => {
   selectProject(projectIndex, viewIndex + (event.key === 'ArrowRight' ? 1 : -1));
 });
 askJob.addEventListener('click', () => openGuide(currentPhoto));
-// This part of the page has its own guide. Keep the floating button off the photos.
+// Only float a second invitation when the builder and the gallery are out of view.
 const guideToggle = document.querySelector('.guide-toggle');
-const workObserver = new IntersectionObserver(([entry]) => {
-  guideToggle.hidden = entry.isIntersecting;
+const visibleGuides = new Set();
+const guideObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visibleGuides.add(entry.target);
+    else visibleGuides.delete(entry.target);
+  }
+  guideToggle.hidden = visibleGuides.size > 0;
 }, { rootMargin: '0px 0px -80px 0px' });
-workObserver.observe(work);
+guideObserver.observe(work);
+guideObserver.observe(sign);
 nav.hidden = zoom.hidden = askJob.hidden = false;
 selectProject(0);
