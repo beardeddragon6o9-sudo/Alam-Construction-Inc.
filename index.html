@@ -19,7 +19,7 @@
       <nav aria-label="Main navigation">
         <a href="#services">Services</a>
         <a href="#work">Work log</a>
-        <a class="gate-contact" href="#contact">Tell us about your job</a>
+        <a class="gate-contact" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -313,15 +313,24 @@
           <p class="label"><span class="mark" aria-hidden="true"></span> Site office</p>
           <h2 id="contact-heading">Tell us about your job</h2>
           <p>Based in Kelowna and taking on small jobs across the Okanagan Valley and surrounding area.</p>
+          <address class="office-contact">
+            <strong>Shirzad Alamyar</strong>
+            <a id="contact-email" href="mailto:Salamyar.habitat@gmail.com">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>
+              </svg>
+              <span>Salamyar.habitat@gmail.com</span>
+            </a>
+          </address>
         </div>
         <div class="job-note">
-          <h3>What to have handy</h3>
+          <h3>What to include in your email</h3>
           <ul>
             <li>The city or neighbourhood</li>
             <li>A short description of the work</li>
-            <li>Your rough timeline, measurements, or photos</li>
+            <li>When you’d like the work done</li>
+            <li>Photos of the space and any measurements you have</li>
           </ul>
-          <p class="contact-note">Contact details coming soon.</p>
           <button class="button office-guide" type="button" data-open-guide hidden>Ask the site guide</button>
         </div>
       </div>
@@ -363,10 +372,10 @@
       <div class="guide-topics" role="group" aria-label="Common questions">
         <button type="button" data-topic="services">What jobs do you take?</button>
         <button type="button" data-topic="area">Where do you work?</button>
+        <button type="button" data-topic="photos">Can I send photos?</button>
         <button type="button" data-topic="quote">How do I get a quote?</button>
       </div>
       <div class="guide-answer" role="log" aria-label="Conversation"></div>
-      <a class="guide-next" href="#contact" hidden>Visit the site office</a>
     </div>
     <div class="guide-footer">
       <form class="guide-form">
@@ -375,7 +384,7 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
         </button>
       </form>
-      <small>This AI chat uses OpenAI. Please leave out personal details. Messages don’t reach the contractor.</small>
+      <small>OpenAI handles this chat. Leave out personal details.<br>For photos and enquiries, <a class="guide-next" href="#contact">contact Shirzad directly</a>.</small>
     </div>
   </dialog>
 </body>

@@ -9,10 +9,10 @@ This is a first-pass local website for a one-person construction company based i
 | Jobsite entrance | Four steel corner fasteners and a gold and cream rendering of Alam’s emblem frame the raised lettering. The worker descends, taps the loose M level and fixes its lower corner. Visitors can replay the installation. Reduced motion leaves the letter in place. |
 | Workbench | Expandable descriptions of general framing and woodwork, concrete and formwork, interior finishes, exterior finishes and small-scale restoration. |
 | Work log | Select a finished project, compare the deck with its earlier view, or browse five photos of one home. |
-| Site office | The service area and a short list of information to gather before asking for a quote. |
-| Site guide | The builder invites visitors to chat after he finishes the sign. His speech bubbles offer three quick answers and AI replies from `api/guide.js`. |
+| Site office | Shirzad Alamyar’s email link, the service area and a short list of what to send for a quote. |
+| Site guide | The builder offers quick answers and AI replies from `api/guide.js`. Visitors attach photos in their own email app and send them to Shirzad. |
 
-The site office needs the client's preferred contact method.
+Keep the email in `index.html` and the guide’s contact instructions in `api/guide.js` in sync.
 
 Set `OPENAI_API_KEY` and `OPENAI_MODEL` (for example `gpt-6-luna`) in Vercel and redeploy. Local static previews support the gallery, project notes and quick answers. Typing and sending a question shares it, selected project notes when applicable, and up to two previous exchanges (including quick answers) with OpenAI. It does not deliver enquiries. The burst limit is per running instance, so use platform rate limits for a site-wide policy.
 

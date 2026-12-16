@@ -375,11 +375,17 @@ html:has(.job-view[open]) { overflow: hidden; }
   .work-log > .shell { padding-bottom: 4.5rem; }
 }
 .office { background: #ddc7a0; }
+.office h2 { text-wrap: balance; }
 .job-note { padding: 1.65rem; background: #f8efdc; box-shadow: .35rem .35rem #b6a177; }
 .job-note h3 { font-size: 1.3rem; }
 .job-note ul { margin: .55rem 0 .9rem; padding-left: 1.3rem; }
 .job-note li + li { margin-top: .25rem; }
-.contact-note { margin-bottom: 1rem; color: #514735; }
+.office-contact { margin-top: 1.4rem; font-style: normal; }
+.office-contact strong { display: block; font-size: 1.35rem; letter-spacing: -.03em; }
+.office-contact a { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; max-width: 100%; font-weight: 680; color: var(--ink); text-underline-offset: .22em; }
+.office-contact a:hover { text-decoration-thickness: .15em; }
+.office-contact svg { flex: none; }
+.office-contact span { overflow-wrap: anywhere; }
 .yard-footer { color: #f0eadb; font-size: .875rem; }
 .footer-inner { min-height: 5.1rem; padding-block: .8rem 1.6rem; padding-inline-end: 8rem; }
 .footer-inner a { text-underline-offset: .2em; }
@@ -455,7 +461,8 @@ body:has(.guide[open]) :is(.sign-ask, .guide-toggle) { visibility: hidden; }
 .guide-answer .speech { white-space: pre-wrap; }
 .typing { display: flex; gap: .3rem; align-items: center; min-height: 2.7rem; }
 .typing span { width: .44rem; height: .44rem; border-radius: 50%; background: #646951; }
-.guide-next { display: block; margin: .65rem 0 0 3.1rem; font-weight: 750; text-underline-offset: .2em; }
+.guide a { color: var(--ink); font-weight: 700; text-underline-offset: .18em; }
+.guide-answer a { overflow-wrap: anywhere; }
 .guide-topics { display: flex; gap: .42rem; flex-wrap: wrap; justify-content: flex-end; margin-top: .95rem; }
 .guide-topics button {
   padding: .52rem .85rem; border: 1px solid #c7ae74; border-radius: 2rem;
@@ -531,7 +538,7 @@ body:has(.guide[open]) :is(.sign-ask, .guide-toggle) { visibility: hidden; }
   .gate-inner { min-height: 3.85rem; }
   .gate nav { gap: .8rem; }
   .gate nav a { font-size: .875rem; }
-  .gate .gate-contact { display: none; }
+  .gate .gate-contact { padding: 0; border: 0; color: var(--signal); }
   .sign-assembly { width: min(25rem, 83%); }
   .sign { box-shadow: inset 0 0 0 .2rem #1e201ccc, 0 .25rem 0 #151711, .15rem .55rem 1rem #0d120b9c; }
   .yard-copy h2 { font-size: clamp(1.7rem, 9vw, 3.25rem); }
@@ -555,10 +562,15 @@ body:has(.guide[open]) :is(.sign-ask, .guide-toggle) { visibility: hidden; }
   .stages button:nth-child(3) { flex-grow: 1.4; }
   .yard-actions { align-items: start; flex-direction: column; }
 }
-@media (max-width: 22rem) {
+@media (max-width: 26rem) {
   .badge { gap: .4rem; font-size: 1.15rem; }
-  .badge small { font-size: .52rem; }
+  .badge small { font-size: .55rem; letter-spacing: .02em; }
   .gate nav { gap: .6rem; }
+  .gate nav a { font-size: .8rem; }
+  .office-contact a { font-size: .925rem; }
+}
+@media (max-width: 22rem) {
+  .badge > span:first-child { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

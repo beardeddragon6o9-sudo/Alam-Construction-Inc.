@@ -95,6 +95,8 @@ updateBuild();
 
 const guide = document.querySelector('#guide');
 const officeLink = guide.querySelector('.guide-next');
+const contactEmail = document.querySelector('#contact-email');
+const email = contactEmail.querySelector('span').textContent;
 const answer = guide.querySelector('.guide-answer');
 const transcript = guide.querySelector('.guide-body');
 const intro = guide.querySelector('#guide-intro');
@@ -105,7 +107,8 @@ const topics = Array.from(guide.querySelectorAll('[data-topic]'));
 const responses = {
   services: 'Alam takes on smaller jobs inside and out, from fixing drywall to building a deck or pouring a walkway. What are you hoping to change?',
   area: 'Alam is based in Kelowna and works throughout the Okanagan Valley and nearby communities.',
-  quote: 'Start with what you’d like to change, where the job is and when you’d like it done. A few photos or rough measurements can help Alam picture the job.'
+  photos: `Yes! Email your photos to Shirzad Alamyar at ${email}. Attach them in your email app and add a few words about what you’d like to change.`,
+  quote: `Email Shirzad Alamyar at ${email} for a quote. Tell him about the work, your neighbourhood and your timing. Attach photos or measurements if you have them.`
 };
 
 document.querySelectorAll('[data-open-guide]').forEach((button) => {
@@ -116,7 +119,6 @@ document.querySelectorAll('[data-open-guide]').forEach((button) => {
 topics.forEach((button) => {
   button.addEventListener('click', () => {
     const topic = button.dataset.topic;
-    officeLink.hidden = topic !== 'quote';
     addLine(button.textContent, 'question');
     addLine(responses[topic]);
     rememberExchange(historyTurns, button.textContent, responses[topic]);
@@ -150,7 +152,6 @@ function openGuide(photo, fromSign = false) {
     guidePhoto = photo;
     historyTurns = [];
     answer.replaceChildren();
-    officeLink.hidden = true;
     guideProject.hidden = !photo;
     guideProject.textContent = photo?.title || '';
     intro.textContent = photo ? description.textContent : greeting;
@@ -186,6 +187,19 @@ function rememberExchange(thread, question, reply) {
   if (thread.length > 4) thread.splice(0, 2);
 }
 
+// Only the published business address becomes a link. Keep other chat text plain.
+function writeReply(line, text) {
+  const start = text.toLowerCase().indexOf(email.toLowerCase());
+  if (start === -1) {
+    line.textContent = text;
+    return;
+  }
+  const link = document.createElement('a');
+  link.href = contactEmail.href;
+  link.textContent = email;
+  line.replaceChildren(text.slice(0, start), link, text.slice(start + email.length));
+}
+
 function addLine(text, type = 'reply') {
   const row = document.createElement('div');
   row.className = type;
@@ -193,8 +207,10 @@ function addLine(text, type = 'reply') {
   if (type === 'reply') {
     row.append(builderFace.cloneNode(true));
     line.className = 'speech';
+    writeReply(line, text);
+  } else {
+    line.textContent = text;
   }
-  line.textContent = text;
   row.append(line);
   answer.append(row);
   showLatest();
@@ -206,7 +222,6 @@ form.addEventListener('submit', async event => {
   const question = field.value.trim();
   if (!question || send.disabled) return;
   field.value = '';
-  officeLink.hidden = true;
   send.disabled = true;
   topics.forEach(button => { button.disabled = true; });
   addLine(question, 'question');
@@ -230,7 +245,7 @@ form.addEventListener('submit', async event => {
     if (!result.ok) throw new Error();
     const { reply } = await result.json();
     if (!reply) throw new Error();
-    pending.textContent = reply;
+    writeReply(pending, reply);
     rememberExchange(thread, question, reply);
   } catch {
     pending.textContent = 'I couldn’t connect just now. Try again in a moment, or pick one of the questions above.';
