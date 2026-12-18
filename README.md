@@ -10,7 +10,7 @@ This is a first-pass local website for a one-person construction company based i
 | Workbench | Expandable descriptions of general framing and woodwork, concrete and formwork, interior finishes, exterior finishes and small-scale restoration. |
 | Work log | Select a finished project, compare the deck with its earlier view, or browse five photos of one home. |
 | Site office | Shirzad Alamyar’s phone and email links, the service area and a short list of what to send for a quote. The Contact tab opens the same links in the builder’s popup. |
-| Site guide | The builder offers quick answers and AI replies from `api/guide.js`. Visitors attach photos in their own email app and send them to Shirzad. |
+| Site guide | The builder offers saved quick answers and AI replies from `api/guide.js`. His smile, blinks and nods animate locally when a greeting, caption or reply appears. Reduced motion keeps him still. Visitors attach photos in their own email app and send them to Shirzad. |
 
 Keep the phone and email in `index.html` and `api/guide.js` in sync. The Contact popup uses these links without making an AI request. The guide describes typical projects and invites visitors to discuss other jobs with Shirzad, who decides what to take on.
 
@@ -18,7 +18,7 @@ Set `OPENAI_API_KEY` and `OPENAI_MODEL` (for example `gpt-6-luna`) in Vercel and
 
 ## Project photos
 
-`projects.js` holds the photo notes and groups related views together. Keep confirmed work separate from visual observations. The guide uses these notes for automatic explanations and follow-up questions. It does not upload the images to OpenAI. Comparison photos and photos with `fixedCaption: true` keep the exact wording of their notes. The other views use the local text while waiting for an explanation or if the API is unavailable.
+`projects.js` holds the saved captions and groups related views together. Keep confirmed work separate from visual observations. Browsing photos always displays the local `note` and uses no AI tokens. Only a question submitted through the chat form triggers an OpenAI request. The guide includes the selected photo’s notes as context and never uploads the images.
 
 Use metadata-free WebP files in `assets/projects/`. Each photo needs `<id>.webp`, and the first view of each project also needs `<id>-thumb.webp`. Keep the porch and mobile home numbers blurred and the listing address cropped out of the kitchen island photo in both sizes. To add a comparison, supply `<id>-before.webp` and a `before` description for the matching entry.
 

@@ -205,7 +205,17 @@ html:has(.full-yard[open]) { overflow: hidden; }
 .worker { filter: drop-shadow(2px 5px 4px #13130b91); }
 .boots { transform-origin: 657px 141px; }
 .worker-head { transform-origin: 656px 91px; }
-.worker-eyes { transform-origin: 648px 71px; }
+/* Animate the host so each SVG use of the portrait can speak independently. */
+@property --jaw { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --lids { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --nod { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+#guide-portrait { transform-origin: 656px 91px; transform: rotate(var(--nod, 0deg)); }
+.worker-eyes { transform-origin: 648px 71px; transform: scaleY(var(--lids, 1)); }
+.worker-mouth {
+  transform-origin: 649px 82px;
+  transform: scale(calc(.7 + .3 * var(--jaw, 0)), var(--jaw, 0));
+}
+.worker-smile { opacity: calc(1 - 3 * var(--jaw, 0)); }
 .forearm { transform-origin: 634px 130px; transform: rotate(-32deg); }
 .swing { transform-origin: 595px 130px; transform: rotate(87deg); }
 .tap { opacity: 0; filter: drop-shadow(0 1px 1px #563413); }
@@ -220,7 +230,13 @@ html:has(.full-yard[open]) { overflow: hidden; }
   .is-installing .stunt { animation-name: lower-worker; }
   .is-installing .boots { animation-name: sway-boots; }
   .is-installing .worker-head { animation-name: watch-letter; }
-  .is-installing .worker-eyes { animation-name: blink; }
+  .is-installing .worker-eyes { animation-name: blink; animation-fill-mode: backwards; }
+  .is-installing .worker {
+    animation: speak 1.18s calc(var(--install-time) * .95) ease-in-out,
+               idle-blink 6s calc(var(--install-time) + 1.3s) infinite;
+  }
+  .guide-toggle .builder-face { animation: idle-blink 6s infinite; }
+  .builder-face.is-speaking { animation: speak 1.6s ease-in-out; }
   .is-installing .forearm { animation-name: reach-letter; }
   .is-installing .swing { animation-name: hammer-letter; }
   .is-installing .loose-m { animation-name: hang-letter; }
@@ -247,6 +263,21 @@ html:has(.full-yard[open]) { overflow: hidden; }
 @keyframes blink {
   0%, 52%, 56%, 76%, 81%, 100% { transform: scaleY(1); }
   54%, 78% { transform: scaleY(.12); }
+}
+@keyframes idle-blink {
+  0%, 69%, 72%, 100% { --lids: 1; }
+  70.5% { --lids: .1; }
+}
+@keyframes speak {
+  0%, 24%, 46%, 56%, 82%, 100% { --jaw: 0; }
+  11%, 68% { --jaw: 1; }
+  35%, 91% { --jaw: .62; }
+  0%, 44%, 54%, 100% { --lids: 1; }
+  49% { --lids: .1; }
+  0%, 100% { --nod: 0deg; }
+  19% { --nod: -4deg; }
+  53% { --nod: 2deg; }
+  74% { --nod: -2deg; }
 }
 @keyframes hang-letter {
   0%, 27% { transform: rotate(-21deg); }

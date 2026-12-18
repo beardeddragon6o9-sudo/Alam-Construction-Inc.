@@ -108,6 +108,7 @@ const transcript = guide.querySelector('.guide-body');
 const intro = guide.querySelector('#guide-intro');
 const greeting = intro.textContent;
 const builderFace = document.querySelector('.guide-toggle .builder-face');
+const welcomeFace = guide.querySelector('.guide-welcome .builder-face');
 const signAsk = document.querySelector('.sign-ask');
 const topics = Array.from(guide.querySelectorAll('[data-topic]'));
 const responses = {
@@ -116,6 +117,18 @@ const responses = {
   photos: `Yes! Email your photos to Shirzad Alamyar at ${email}. Attach them in your email app and add a few words about what you’d like to change.`,
   quote: `Call Shirzad at ${phone} or email ${email} for a quote. Tell him about the work, your neighbourhood and your timing. Attach photos or measurements if you have them.`
 };
+
+// Only the builder beside the new message should move.
+function speak(face) {
+  if (reducedMotion.matches) return;
+  const previous = face.getAnimations().find(animation => animation.animationName === 'speak');
+  if (previous) previous.currentTime = 0;
+  else face.classList.add('is-speaking');
+}
+
+document.addEventListener('animationend', event => {
+  if (event.animationName === 'speak') event.target.classList.remove('is-speaking');
+});
 
 document.querySelectorAll('[data-open-guide]').forEach((button) => {
   button.hidden = false;
@@ -153,6 +166,7 @@ document.querySelector('.gate-contact').addEventListener('click', event => {
   event.preventDefault();
   guide.classList.add('contact-mode');
   guide.showModal();
+  speak(welcomeFace);
   transcript.scrollTop = 0;
 });
 contactActions.querySelector('button').addEventListener('click', () => {
@@ -190,11 +204,15 @@ function openGuide(photo, fromSign = false) {
     window.addEventListener('resize', positionAtSign);
   }
   if (answer.childElementCount) showLatest();
-  else transcript.scrollTop = 0;
+  else {
+    transcript.scrollTop = 0;
+    speak(welcomeFace);
+  }
 }
 
 guide.addEventListener('close', () => {
   window.removeEventListener('resize', positionAtSign);
+  guide.querySelectorAll('.is-speaking').forEach(face => face.classList.remove('is-speaking'));
   guide.classList.remove('at-sign', 'contact-mode');
 });
 
@@ -228,6 +246,7 @@ function writeReply(line, text) {
 }
 
 function addLine(text, type = 'reply') {
+  guide.querySelector('.is-speaking')?.classList.remove('is-speaking');
   const row = document.createElement('div');
   row.className = type;
   const line = document.createElement('p');
@@ -240,6 +259,7 @@ function addLine(text, type = 'reply') {
   }
   row.append(line);
   answer.append(row);
+  if (type === 'reply' && text) speak(row.querySelector('.builder-face'));
   showLatest();
   return line;
 }
@@ -281,7 +301,10 @@ form.addEventListener('submit', async event => {
     pending.removeAttribute('aria-label');
     send.disabled = false;
     topics.forEach(button => { button.disabled = false; });
-    if (thread === historyTurns) showLatest();
+    if (thread === historyTurns && guide.open && !guide.classList.contains('contact-mode')) {
+      speak(pending.parentElement.querySelector('.builder-face'));
+      showLatest();
+    }
   }
 });
 
@@ -300,12 +323,12 @@ const nav = work.querySelector('.work-nav');
 const photoNav = work.querySelector('.photos-nav');
 const thumbs = work.querySelector('.work-thumbs');
 const description = work.querySelector('.job-note-text');
+const galleryFace = work.querySelector('.job-guide .builder-face');
 const askJob = work.querySelector('.ask-job');
-const captions = new Map();
 let projectIndex = 0;
 let viewIndex = 0;
 let currentPhoto;
-let explainTimer;
+let galleryFaceVisible = false;
 
 function setReveal(value) {
   reveal.value = value;
@@ -339,35 +362,6 @@ viewer.addEventListener('close', () => {
   zoom.focus({ preventScroll: true });
 });
 
-// Only the photo ID goes to the guide. Keep a local note for static previews and outages.
-async function explainPhoto(photo) {
-  try {
-    const result = await fetch('/api/guide', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ explain: true, photo: photo.id }),
-      signal: AbortSignal.timeout(6500)
-    });
-    if (result.ok) return (await result.json()).reply || photo.note;
-  } catch {
-    // Fall back to the approved project details.
-  }
-  return photo.note;
-}
-
-function describePhoto(photo) {
-  clearTimeout(explainTimer);
-  description.textContent = captions.get(photo.id) || photo.note;
-  if (photo.before || photo.fixedCaption || captions.has(photo.id) || location.protocol === 'file:') return;
-  explainTimer = setTimeout(async () => {
-    // Reserve this ID while the request is in flight, even if the visitor switches views.
-    captions.set(photo.id, photo.note);
-    const text = await explainPhoto(photo);
-    captions.set(photo.id, text);
-    if (currentPhoto === photo) description.textContent = text;
-  }, 250);
-}
-
 function selectProject(index, view = 0) {
   projectIndex = (index + projects.length) % projects.length;
   const project = projects[projectIndex];
@@ -383,7 +377,8 @@ function selectProject(index, view = 0) {
   work.querySelector('.job-title').textContent = currentPhoto.title;
   work.querySelector('.work-count').textContent = [projectIndex + 1, projects.length].map(n => String(n).padStart(2, '0')).join(' / ');
   Array.from(thumbs.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === projectIndex)));
-  describePhoto(currentPhoto);
+  description.textContent = currentPhoto.note;
+  if (galleryFaceVisible) speak(galleryFace);
 }
 
 projects.forEach((project, index) => {
@@ -421,5 +416,10 @@ const guideObserver = new IntersectionObserver(entries => {
 }, { rootMargin: '0px 0px -80px 0px' });
 guideObserver.observe(work);
 guideObserver.observe(sign);
+const captionObserver = new IntersectionObserver(([entry]) => {
+  galleryFaceVisible = entry.intersectionRatio >= .6;
+  if (galleryFaceVisible) speak(galleryFace);
+}, { threshold: .6 });
+captionObserver.observe(galleryFace);
 nav.hidden = zoom.hidden = askJob.hidden = false;
 selectProject(0);

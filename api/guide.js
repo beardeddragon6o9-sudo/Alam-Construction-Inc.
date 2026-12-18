@@ -1,6 +1,4 @@
 const { projects, jobPhotos } = require('../projects.js');
-const introductions = new Map();
-const captionInstructions = `Write a friendly two-sentence caption for one Alam Construction project photo. Use at most 42 words in plain Canadian English. Stick to the selected view and only the facts in its notes. Point out one concrete detail and how it works visually or practically. Preserve stated credits exactly. Never infer who built a feature, its material or its structural role. No headings, questions, sales language or references to the notes.`;
 const email = 'Salamyar.habitat@gmail.com';
 const phone = '250-899-2979';
 const referral = `Shirzad can review your project with you. Call him at ${phone} or email ${email} with the job details and any photos.`;
@@ -23,15 +21,14 @@ const dismissals = [
 
 // Limit bursts within each warm function instance.
 const visits = new Map();
-function limited(ip, explain) {
+function limited(ip) {
   const now = Date.now();
   for (const [key, v] of visits) if (v.until <= now) visits.delete(key);
   if (!visits.has(ip)) {
     if (visits.size >= 500) return true;
-    visits.set(ip, { questions: 0, captions: 0, until: now + 60000 });
+    visits.set(ip, { questions: 0, until: now + 60000 });
   }
-  // Browsing a whole gallery should still leave room for questions.
-  return ++visits.get(ip)[explain ? 'captions' : 'questions'] > 10;
+  return ++visits.get(ip).questions > 10;
 }
 
 module.exports = async function guide(req, res) {
@@ -44,19 +41,17 @@ module.exports = async function guide(req, res) {
   const photo = typeof id === 'string' && Object.hasOwn(jobPhotos, id) ? jobPhotos[id] : null;
   const explain = req.body?.explain === true;
   if (!photo && (id !== undefined || explain)) return fail(400);
-  if (explain && photo.fixedCaption) return res.status(200).json({ reply: photo.note });
-  // Only fixed, public introductions are reused. Never cache visitor messages.
-  if (explain && introductions.has(id)) return res.status(200).json({ reply: introductions.get(id) });
-  const notes = photo && [photo.label + ' — ' + photo.title, photo.alt, photo.note].join('\n');
-  const messages = explain ? [notes] : req.body?.messages;
+  // Older tabs may still request captions. Return the saved copy without calling OpenAI.
+  if (explain) return res.status(200).json({ reply: photo.note });
+  const messages = req.body?.messages;
   if (!Array.isArray(messages) || messages.length > 5 || messages.length % 2 !== 1 ||
       messages.some(t => typeof t !== 'string' || !t.trim() || t.length > 600)) return fail(400);
   const { OPENAI_API_KEY, OPENAI_MODEL } = process.env;
   if (!OPENAI_API_KEY || !OPENAI_MODEL) return fail(503);
-  if (limited(req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress, explain)) return fail(429);
-  // Automatic captions only get one view. Tour context is for visitor questions.
-  let context = explain ? captionInstructions : instructions;
-  if (photo && !explain) {
+  if (limited(req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress)) return fail(429);
+  let context = instructions;
+  if (photo) {
+    const notes = [photo.label + ' — ' + photo.title, photo.alt, photo.note].join('\n');
     const project = projects.find(p => p.views.includes(id));
     if (photo.before) context += '\nEarlier view: ' + photo.before;
     if (project.views.length > 1) {
@@ -81,8 +76,7 @@ module.exports = async function guide(req, res) {
       console.warn('Guide provider error', response.status, data.error?.code);
       return fail(502);
     }
-    if (!explain && dismissals.some(pattern => pattern.test(reply))) reply = referral;
-    if (explain) introductions.set(id, reply);
+    if (dismissals.some(pattern => pattern.test(reply))) reply = referral;
     return res.status(200).json({ reply });
   } catch {
     return fail(502);

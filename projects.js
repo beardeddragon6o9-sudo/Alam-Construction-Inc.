@@ -23,7 +23,6 @@ const jobPhotos = Object.fromEntries([
     id: 'kitchen', label: 'Kitchen', trade: 'Interior finishes',
     title: 'A bright kitchen remodel',
     alt: 'White kitchen island facing open shelving and a black sliding door with frosted glass panels',
-    fixedCaption: true,
     note: 'Daylight from the skylights reflects off the white island and pale floors, making the whole kitchen feel fresh and new.'
   },
   {
