@@ -45,10 +45,10 @@ const jobPhotos = Object.fromEntries([
     note: 'Shirzad brought warmth to the grey siding with golden wood panels around the windows. The black trim follows the roofline and frames each panel, giving this mobile home its own character.'
   },
   {
-    id: 'island', label: 'Kitchen island', trade: 'Interior finishes',
-    title: 'A sunlit kitchen island',
-    alt: 'White kitchen island with a dark sink, brass-toned tap and black cabinet pulls beside a wide window',
-    note: 'The sink sits near the window end of the island, leaving a long stretch of counter for prep. Black pulls stand out against the white doors on both the island and the back wall.'
+    id: 'island', label: 'Kitchen', trade: 'Interior finishes',
+    title: 'A sunlit kitchen',
+    alt: 'Sunlit kitchen with white cabinetry, black pulls, wood-toned flooring and a brass-toned tap on the island',
+    note: 'Light from the wide window bounces off the white cabinets and counters, brightening the whole kitchen. The warm tones of the floor and brass-coloured tap soften the contrast between the black handles and white doors.'
   },
   {
     id: 'living', label: 'Lounge', trade: 'Interior carpentry',
@@ -87,7 +87,7 @@ const projects = [
   { label: 'Privacy fence', views: ['fence'] },
   { label: 'Living room', views: ['feature-wall'] },
   { label: 'Mobile home', views: ['mobile-home'] },
-  { label: 'Kitchen island', views: ['island'] }
+  { label: 'Kitchen', views: ['island'] }
 ];
 
 if (typeof module !== 'undefined') module.exports = { projects, jobPhotos };
