@@ -19,7 +19,7 @@
       <nav aria-label="Main navigation">
         <a href="#services">Services</a>
         <a href="#work">Work log</a>
-        <a class="gate-contact" href="#contact">Contact</a>
+        <a class="gate-contact" href="#contact" aria-haspopup="dialog" aria-controls="guide">Contact</a>
       </nav>
     </div>
   </header>
@@ -331,6 +331,12 @@
           <p>Based in Kelowna and taking on small jobs across the Okanagan Valley and surrounding area.</p>
           <address class="office-contact">
             <strong>Shirzad Alamyar</strong>
+            <a id="contact-phone" href="tel:+12508992979">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 3H4a2 2 0 0 0-2 2c.6 9 8 16.4 17 17a2 2 0 0 0 2-2v-3a2 2 0 0 0-1.6-2l-3.4-.8a2 2 0 0 0-1.8.5l-1.4 1.4a15 15 0 0 1-5-5l1.4-1.4a2 2 0 0 0 .5-1.8L8 4.4A2 2 0 0 0 6 3Z"/>
+              </svg>
+              <span>250-899-2979</span>
+            </a>
             <a id="contact-email" href="mailto:Salamyar.habitat@gmail.com">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>
@@ -384,6 +390,10 @@
           <use href="#guide-portrait" transform="translate(701 -19) scale(-1 1)"/>
         </svg>
         <p class="speech" id="guide-intro">Hey there! What project do you have in mind?</p>
+        <p class="speech contact-intro">You can email the owner, Shirzad Alamyar, or give him a call. Feel free to include job details and photos in your email. We’ll be in touch as soon as possible!</p>
+      </div>
+      <div class="contact-actions">
+        <button type="button">Ask the AI guide a question</button>
       </div>
       <div class="guide-topics" role="group" aria-label="Common questions">
         <button type="button" data-topic="services">What jobs do you take?</button>

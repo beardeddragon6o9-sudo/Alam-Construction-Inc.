@@ -96,7 +96,12 @@ updateBuild();
 const guide = document.querySelector('#guide');
 const officeLink = guide.querySelector('.guide-next');
 const contactEmail = document.querySelector('#contact-email');
+const contactPhone = document.querySelector('#contact-phone');
 const email = contactEmail.querySelector('span').textContent;
+const phone = contactPhone.querySelector('span').textContent;
+const [areaCode, exchange, subscriber] = phone.split('-');
+const phonePattern = String.raw`(?:\+?1[ .-]?)?\(?${areaCode}\)?[ .-]?${exchange}[ .-]?${subscriber}\b`;
+const contactPattern = new RegExp('(' + email.replaceAll('.', '\\.') + '|' + phonePattern + ')', 'gi');
 const answer = guide.querySelector('.guide-answer');
 const transcript = guide.querySelector('.guide-body');
 const intro = guide.querySelector('#guide-intro');
@@ -105,10 +110,10 @@ const builderFace = document.querySelector('.guide-toggle .builder-face');
 const signAsk = document.querySelector('.sign-ask');
 const topics = Array.from(guide.querySelectorAll('[data-topic]'));
 const responses = {
-  services: 'Alam takes on smaller jobs inside and out, from fixing drywall to building a deck or pouring a walkway. What are you hoping to change?',
+  services: `Shirzad usually works on renovations, decks, concrete and small restorations. Have something else in mind? Give him a call at ${phone} or send the details to ${email}.`,
   area: 'Alam is based in Kelowna and works throughout the Okanagan Valley and nearby communities.',
   photos: `Yes! Email your photos to Shirzad Alamyar at ${email}. Attach them in your email app and add a few words about what you’d like to change.`,
-  quote: `Email Shirzad Alamyar at ${email} for a quote. Tell him about the work, your neighbourhood and your timing. Attach photos or measurements if you have them.`
+  quote: `Call Shirzad at ${phone} or email ${email} for a quote. Tell him about the work, your neighbourhood and your timing. Attach photos or measurements if you have them.`
 };
 
 document.querySelectorAll('[data-open-guide]').forEach((button) => {
@@ -134,6 +139,27 @@ let historyTurns = [];
 let guidePhoto;
 const guideProject = guide.querySelector('.guide-project');
 
+// Keep enquiries in the visitor’s email or phone app, separate from the AI conversation.
+const contactActions = guide.querySelector('.contact-actions');
+for (const contact of [contactEmail, contactPhone]) {
+  const link = contact.cloneNode(true);
+  link.removeAttribute('id');
+  link.className = 'button';
+  contactActions.prepend(link);
+}
+document.querySelector('.gate-contact').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  guide.classList.add('contact-mode');
+  guide.showModal();
+  transcript.scrollTop = 0;
+});
+contactActions.querySelector('button').addEventListener('click', () => {
+  guide.classList.remove('contact-mode');
+  openGuide();
+  field.focus();
+});
+
 // Expand the builder's invitation in place when the screen has room beside him.
 function positionAtSign() {
   const anchor = signAsk.getBoundingClientRect();
@@ -157,7 +183,7 @@ function openGuide(photo, fromSign = false) {
     intro.textContent = photo ? description.textContent : greeting;
     field.value = '';
   }
-  guide.showModal();
+  if (!guide.open) guide.showModal();
   if (fromSign) {
     positionAtSign();
     window.addEventListener('resize', positionAtSign);
@@ -168,7 +194,7 @@ function openGuide(photo, fromSign = false) {
 
 guide.addEventListener('close', () => {
   window.removeEventListener('resize', positionAtSign);
-  guide.classList.remove('at-sign');
+  guide.classList.remove('at-sign', 'contact-mode');
 });
 
 guide.addEventListener('click', event => {
@@ -187,17 +213,17 @@ function rememberExchange(thread, question, reply) {
   if (thread.length > 4) thread.splice(0, 2);
 }
 
-// Only the published business address becomes a link. Keep other chat text plain.
+// Only link published contact details, never arbitrary destinations from the model.
 function writeReply(line, text) {
-  const start = text.toLowerCase().indexOf(email.toLowerCase());
-  if (start === -1) {
-    line.textContent = text;
-    return;
-  }
-  const link = document.createElement('a');
-  link.href = contactEmail.href;
-  link.textContent = email;
-  line.replaceChildren(text.slice(0, start), link, text.slice(start + email.length));
+  const parts = text.split(contactPattern);
+  line.replaceChildren(...parts.map((part, index) => {
+    if (index % 2 === 0) return part;
+    const link = document.createElement('a');
+    const isEmail = part.includes('@');
+    link.href = isEmail ? contactEmail.href : contactPhone.href;
+    link.textContent = isEmail ? email : phone;
+    return link;
+  }));
 }
 
 function addLine(text, type = 'reply') {
@@ -239,7 +265,7 @@ form.addEventListener('submit', async event => {
       signal: AbortSignal.timeout(22000)
     });
     if (result.status === 429) {
-      pending.textContent = 'Please wait a minute before asking another question.';
+      writeReply(pending, `Please wait a minute before asking another question. You can also reach Shirzad at ${phone} or ${email}.`);
       return;
     }
     if (!result.ok) throw new Error();
@@ -248,7 +274,7 @@ form.addEventListener('submit', async event => {
     writeReply(pending, reply);
     rememberExchange(thread, question, reply);
   } catch {
-    pending.textContent = 'I couldn’t connect just now. Try again in a moment, or pick one of the questions above.';
+    writeReply(pending, `I couldn’t connect just now. Call Shirzad at ${phone} or email your job details to ${email}.`);
   } finally {
     pending.classList.remove('typing');
     pending.removeAttribute('aria-label');

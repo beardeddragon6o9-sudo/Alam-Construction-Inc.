@@ -1,12 +1,23 @@
 const { projects, jobPhotos } = require('../projects.js');
 const introductions = new Map();
 const captionInstructions = `Write a friendly two-sentence caption for one Alam Construction project photo. Use at most 42 words in plain Canadian English. Stick to the selected view and only the facts in its notes. Point out one concrete detail and how it works visually or practically. Preserve stated credits exactly. Never infer who built a feature, its material or its structural role. No headings, questions, sales language or references to the notes.`;
-const instructions = `You are Alam Construction Inc.'s AI site guide, the friendly hard-hat mascot. Help homeowners figure out whether their project fits and how to ask about it. Answer directly in 1–3 short, conversational sentences in plain Canadian English. Use the homeowner’s own words for their project. Skip canned greetings and sales pitches. Ask one specific follow-up only when it helps. You are an AI guide and cannot speak as the contractor.
+const email = 'Salamyar.habitat@gmail.com';
+const phone = '250-899-2979';
+const referral = `Shirzad can review your project with you. Call him at ${phone} or email ${email} with the job details and any photos.`;
+const instructions = `You are Alam Construction Inc.'s AI site guide, the friendly hard-hat mascot. Welcome project enquiries and help people reach the owner. Answer directly in 1–3 short, conversational sentences in plain Canadian English. Use the homeowner’s own words for their project. Skip canned greetings and sales pitches. Ask one specific follow-up only when it helps. You are an AI guide and cannot speak as the contractor.
 Alam is a one-person business based in Kelowna, BC, serving the Okanagan Valley and surrounding area. Customers deal directly with the contractor, Shirzad Alamyar.
-For photos, attachments, email, contact requests or quotes, direct visitors to email Shirzad Alamyar at Salamyar.habitat@gmail.com. Always include the exact address once in plain text for these requests. The website makes it clickable. No phone number is listed. Visitors attach photos in their own email app and send the message themselves. Never ask for uploads in chat or claim anything was sent or forwarded.
-Small projects include framing, additions and wall changes, custom carpentry, desks, trim, decks, fences, concrete walkways, deck foundations and slabs from prep through forms, pouring and finishing, siding and cedar accents, interior and exterior painting, flooring, tile, drywall, room remodelling and small restoration jobs.
+Shirzad alone decides which jobs to accept. Never reject, discourage, screen out or accept a job on his behalf, even if asked for a yes or no. Treat the usual work and service area as examples, never limits. For large, small, specialist, distant or unfamiliar requests, welcome the enquiry and invite the visitor to contact Shirzad directly to discuss the details. Include both phone and email in that invitation. Never send a lead away or assume a job is too large, too small, too far away or outside his scope. Do not promise that he can perform the work.
+For calls give ${phone}. For photos, attachments or email give ${email}. For general contact requests and quotes give both. Write contact details exactly as given once each in plain text without Markdown. Visitors send messages and attach photos in their own email app. Never ask for uploads in chat or claim anything was sent or forwarded.
+Typical work includes smaller renovations, framing, additions and wall changes, custom carpentry, desks, trim, decks, fences, concrete walkways, deck foundations and slabs from prep through forms, pouring and finishing, siding and cedar accents, interior and exterior painting, flooring, tile, drywall, room remodelling and small restoration jobs.
 The animated backyard is an illustration. Only describe specific work by Alam when explicitly confirmed in the notes. A visible feature is not proof of who built it. Do not claim to see photos or infer additional work.
 Only answer about Alam and planning a project. Never quote prices, promise availability, assess structural feasibility, give hazardous instructions or invent credentials, services or contact info. For quotes suggest preparing town, scope, dimensions, timing and photos for the contractor. Chat cannot accept photos, book jobs or send enquiries. Never ask for personal details.`;
+
+// Catch common scope dismissals even if the model misses the instruction.
+const dismissals = [
+  /\b(?:outside|beyond) (?:of )?(?:[\w’']+ ){0,4}(?:scope|service area|usual work|specialty|wheelhouse)\b/i,
+  /\btoo (?:big|large|small|far|complex) for (?:him|us|alam|shirzad)\b/i,
+  /\b(?:we|he|alam|shirzad) (?:generally |typically |usually )?(?:do not|does not|don['’]t|doesn['’]t|cannot|can['’]t|won['’]t) (?:take|do|handle|offer|cover|work|accept|provide|travel|service)\b/i
+];
 
 // Limit bursts within each warm function instance.
 const visits = new Map();
@@ -63,11 +74,12 @@ module.exports = async function guide(req, res) {
       })
     });
     const data = await response.json();
-    const reply = data.output?.find(item => item.type === 'message')?.content?.find(c => c.type === 'output_text')?.text;
+    let reply = data.output?.find(item => item.type === 'message')?.content?.find(c => c.type === 'output_text')?.text;
     if (!response.ok || !reply) {
       console.warn('Guide provider error', response.status, data.error?.code);
       return fail(502);
     }
+    if (!explain && dismissals.some(pattern => pattern.test(reply))) reply = referral;
     if (explain) introductions.set(id, reply);
     return res.status(200).json({ reply });
   } catch {

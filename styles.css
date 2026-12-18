@@ -390,7 +390,7 @@ html:has(.job-view[open]) { overflow: hidden; }
 .job-note li + li { margin-top: .25rem; }
 .office-contact { margin-top: 1.4rem; font-style: normal; }
 .office-contact strong { display: block; font-size: 1.35rem; letter-spacing: -.03em; }
-.office-contact a { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; max-width: 100%; font-weight: 680; color: var(--ink); text-underline-offset: .22em; }
+.office-contact a { display: flex; width: fit-content; align-items: center; gap: .6rem; min-height: 2.75rem; max-width: 100%; font-weight: 680; color: var(--ink); text-underline-offset: .22em; }
 .office-contact a:hover { text-decoration-thickness: .15em; }
 .office-contact svg { flex: none; }
 .office-contact span { overflow-wrap: anywhere; }
@@ -471,6 +471,25 @@ body:has(.guide[open]) :is(.sign-ask, .guide-toggle) { visibility: hidden; }
 .typing span { width: .44rem; height: .44rem; border-radius: 50%; background: #646951; }
 .guide a { color: var(--ink); font-weight: 700; text-underline-offset: .18em; }
 .guide-answer a { overflow-wrap: anywhere; }
+.contact-intro, .contact-actions { display: none; }
+.guide.contact-mode {
+  inset: 5rem max(1.5rem, (100vw - 76rem) / 2) auto auto;
+  max-height: calc(100dvh - 6rem);
+}
+.contact-mode :is(#guide-intro, .guide-project, .guide-topics, .guide-answer, .guide-footer) { display: none; }
+.contact-mode .guide-welcome { align-items: flex-start; }
+.contact-mode .contact-intro { display: block; font-size: .98rem; font-weight: 480; }
+.contact-mode .contact-intro::before { top: 1.55rem; }
+.contact-mode .contact-actions { display: grid; gap: .7rem; margin-top: 1rem; }
+.contact-actions a { gap: .6rem; overflow-wrap: anywhere; }
+.contact-actions svg { flex: none; }
+.contact-actions a[href^="mailto"] { background: #fffaf0; border-color: #c7ae74; box-shadow: 0 .2rem 0 #c7ae74; }
+.contact-actions a:hover { background: #ffdf95; }
+.contact-actions button { justify-self: center; min-height: 2.75rem; border: 0; background: transparent; color: #384638; font-weight: 650; text-decoration: underline; text-underline-offset: .22em; }
+@media (max-width: 32rem) {
+  .guide.contact-mode { inset: 4.4rem .75rem auto; max-height: calc(100dvh - 5.4rem); }
+  .contact-actions a { font-size: clamp(.83rem, 3.9vw, .96rem); padding-inline: .4rem; }
+}
 .guide-topics { display: flex; gap: .42rem; flex-wrap: wrap; justify-content: flex-end; margin-top: .95rem; }
 .guide-topics button {
   padding: .52rem .85rem; border: 1px solid #c7ae74; border-radius: 2rem;
