@@ -120,7 +120,7 @@ section[id] { scroll-margin-top: 1.5rem; }
   [clip-path="url(#patio)"] { --start: inset(0 0 0 100%); --end: inset(0 0 0 12%); }
   [clip-path="url(#fence)"] { --start: inset(0 43% 0 57%); --end: inset(0 43% 0 12%); --pace: steps(36); }
   [clip-path="url(#siding)"] { --start: inset(68% 0 32%); --end: inset(22% 0 32%); --pace: steps(23); }
-  [clip-path="url(#cedar)"] { --start: inset(0 38% 0 62%); --end: inset(0 0 0 62%); --pace: steps(24); }
+  .cedar { --start: inset(0 38% 0 62%); --end: inset(0 0 0 62%); --pace: steps(24); }
   .furnished { transition-duration: .65s; }
 }
 .build-controls {

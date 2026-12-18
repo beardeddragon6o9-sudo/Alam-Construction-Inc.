@@ -33,7 +33,19 @@
         <image width="1672" height="941" href="assets/backyard-lawn.webp" />
         <defs>
           <image id="built" width="1672" height="941" href="assets/backyard-built.webp" />
-          <image id="finished-yard" width="1672" height="941" href="assets/backyard-finished.webp" />
+          <!-- Share the trim between Cedar and Finish without changing the window glass. -->
+          <clipPath id="trim-outline">
+            <path d="M1041 305 1295 113 1672 211V240L1041 319Z"/>
+            <path clip-rule="evenodd" d="M1065 325 1215 308V468L1065 466Z M1080 345 1202 332V454H1080Z"/>
+            <path d="M1577 267 1672 255V281L1599 289V445H1672V467H1577Z"/>
+          </clipPath>
+          <g id="trim" clip-path="url(#trim-outline)">
+            <image x="1032" y="112" width="640" height="360" href="assets/backyard-trim.webp"/>
+          </g>
+          <g id="finished-yard">
+            <image width="1672" height="941" href="assets/backyard-finished.webp"/>
+            <use href="#trim"/>
+          </g>
           <!-- Keep the approved sky, lake, trees and edges of the lawn in every frame. -->
           <filter id="blend"><feGaussianBlur stdDeviation="5"/></filter>
           <mask id="landscape">
@@ -50,11 +62,15 @@
             <path d="M303 382 314 378 325 382 322 392 569 398 565 388 577 384 588 388 586 398 773 401 769 393 781 390 792 394 789 402 941 405V397H948V541L823 555 792 583 217 610 304 595Z"/>
           </clipPath>
           <clipPath id="siding">
-            <path d="M945 344 1046 330 1046 310 1672 216V634L1603 591 1473 567 1473 285 1288 309 1288 552 1028 534 945 542Z"/>
+            <path d="M945 344 1024 333 1024 313 1672 216V634L1603 591 1473 567 1473 285 1288 309 1288 552 1028 534 945 542Z"/>
           </clipPath>
-          <clipPath id="cedar">
-            <path d="M1041 305 1295 113 1672 211V223L1041 316Z M1285 306 1477 281 1479 567 1285 553Z"/>
+          <clipPath id="doors">
+            <path d="M1285 306 1477 281 1479 567 1285 553Z"/>
           </clipPath>
+          <g id="cedar">
+            <use href="#built" clip-path="url(#doors)"/>
+            <use href="#trim"/>
+          </g>
         </defs>
         <use href="#finished-yard" mask="url(#landscape)"/>
         <g class="deck-shadow">
@@ -63,7 +79,7 @@
         <g class="build-layer" clip-path="url(#patio)"><use href="#built"/></g>
         <g class="build-layer" clip-path="url(#fence)"><use href="#built"/></g>
         <g class="build-layer" clip-path="url(#siding)"><use href="#built"/></g>
-        <g class="build-layer" clip-path="url(#cedar)"><use href="#built"/></g>
+        <g class="build-layer cedar"><use href="#cedar"/></g>
         <use href="#finished-yard" class="build-layer furnished"/>
       </svg>
       <div class="shell yard-inner">

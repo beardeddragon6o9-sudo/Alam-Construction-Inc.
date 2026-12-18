@@ -28,19 +28,20 @@ The homepage shows a fictional Kelowna backyard created with the built-in image 
 
 After the sign animation the yard changes from grass and house wrap to a deck, concrete patio, privacy fence, siding, cedar details and a furnished patio. Playback stops at the finished view. Choosing a stage pauses the sequence. Visitors who prefer reduced motion start with a still image and can choose each stage.
 
-The three images share a 1672 × 941 frame.
+The three full views and the trim overlay share a 1672 × 941 coordinate system.
 
 | Image | Use |
 | --- | --- |
 | [Lawn](assets/backyard-lawn.webp) | Starting view with the wrapped house and grass right up to its foundation |
 | [Built](assets/backyard-built.webp) | Unfurnished surfaces revealed by the five SVG outlines in `index.html` |
 | [Finished](assets/backyard-finished.webp) | Fixed scenery and the final furnished view |
+| [Trim](assets/backyard-trim.webp) | Gable, black fascia and cedar window casings for Cedar and Finish. The 640 × 360 crop starts at (1032, 112). |
 
-The controls in `site.js` follow the layer order in `index.html`. To change the angle, update all three views and trace the outlines in the same coordinate system. To change the speed, adjust the stage delay in `site.js` and the reveal transitions in `styles.css`.
+The controls in `site.js` follow the layer order in `index.html`. To change the angle, update the three views and trim overlay and trace the outlines in the same coordinate system. To change the speed, adjust the stage delay in `site.js` and the reveal transitions in `styles.css`.
 
 ### Image prompts
 
-The first prompt used the original jobsite illustration, the deck with wraparound steps and the concrete pour as visual references. The next two edits produced the opening view. The last edit used the finished image to expose the surfaces behind the furniture.
+The first prompt used the original jobsite illustration, the deck with wraparound steps and the concrete pour as visual references. The next two edits produced the opening view. The unfurnished view and trim overlay each used the finished image as their source.
 
 <details>
 <summary>Finished view</summary>
@@ -91,6 +92,18 @@ Keep everything else in this exact photo utterly unchanged. Keep the white Tyvek
 Create an unfurnished state of this exact approved image by inpainting only the furniture. Remove the dining set, vase and chairs on the concrete and their shadows, revealing uninterrupted broom-finished concrete with subtle control joints, and the fence garden behind them. Remove both bistro chairs and table from the brown deck and their shadows, revealing a clear deck surface, window sill and siding. Remove the white potted hydrangea from the deck, revealing the charcoal wall behind it. Keep all other landscaping and foreground flowers.
 
 Everything else in the photograph must remain precisely as it is, including the whole lawn, concrete slab edges and joints, deck dimensions, boards and ALL stair and trim details, the fence and planting strip, the two houses, cedar gable, lights, doors, window reflections, trees, lake, sky, foreground flowers, warm light and shadow positions, exposure and contrast. Keep the original full canvas, exact scale and perspective, NO cropping, no reframing. This must overlay the original photograph exactly. No further design changes, no people, no new objects, no text or watermark.
+```
+
+</details>
+
+<details>
+<summary>Gable and window trim</summary>
+
+```
+Use case: precise-object-edit. Edit this exact 1672 by 941 photorealistic backyard photograph. Maintain the exact camera, aspect ratio, crop, verticals, and existing positions of all elements. Only change two finish details on the foreground house on the right:
+1. At the BASE of the triangular cedar gable, running from the left eave at (1043,310) to the right edge of the photo at (1672,216), clean up the irregular double trim. Remove that last horizontal row of short mismatched wood blocks so the vertical cedar boards end neatly in ONE uninterrupted straight matte black fascia board, about 15 pixels high, rising gently to the right in perspective. A subtle shadow just below it. Do not change the angled edges of the roof.
+2. Replace the dark charcoal window casing boards around BOTH ground floor windows flanking the wooden French doors with matching natural warm medium honey cedar wood, including the header, sides and bottom sill. Match the grain, finish and light on the existing door casings. Left window is above the little black table, right window is partly outside the right edge of the frame. Preserve the fine dark seals against the glass and the original glass and reflections. Keep the French doors exactly as they are.
+Everything else must stay unchanged including lighting, shadows, neighbour, lake, lawn, sky, fence, deck, tables, plants and gray siding. No text or new objects. Photographic realism. Exact same image composition and dimensions.
 ```
 
 </details>
