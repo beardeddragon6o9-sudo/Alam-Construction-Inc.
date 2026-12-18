@@ -70,6 +70,7 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 .sign-assembly {
   position: relative;
+  z-index: 2;
   align-self: start;
   width: clamp(22rem, 42vw, 37rem);
   --install-time: 2.6s;
@@ -117,10 +118,10 @@ section[id] { scroll-margin-top: 1.5rem; }
     --end: inset(56% 0 22% 0);
     --pace: cubic-bezier(.32,.75,.35,1);
   }
-  [clip-path="url(#patio)"] { --start: inset(0 0 0 100%); --end: inset(0 0 0 12%); }
-  [clip-path="url(#fence)"] { --start: inset(0 43% 0 57%); --end: inset(0 43% 0 12%); --pace: steps(36); }
-  [clip-path="url(#siding)"] { --start: inset(68% 0 32%); --end: inset(22% 0 32%); --pace: steps(23); }
-  .cedar { --start: inset(0 38% 0 62%); --end: inset(0 0 0 62%); --pace: steps(24); }
+  [clip-path="url(#patio)"] { --start: inset(0 50% 0 50%); --end: inset(0 0 0 12%); }
+  [clip-path="url(#fence)"] { --start: inset(0 53% 0 47%); --end: inset(0 43% 0 12%); --pace: steps(36); }
+  [clip-path="url(#siding)"] { --start: inset(54% 0 46%); --end: inset(22% 0 32%); --pace: steps(23); }
+  .cedar { --start: inset(0 28% 0 72%); --end: inset(0 0 0 62%); --pace: steps(24); }
   .furnished { transition-duration: .65s; }
 }
 .build-panel {
@@ -195,13 +196,15 @@ html:has(.full-yard[open]) { overflow: hidden; }
 .full-yard .backyard { position: static; display: block; height: auto; mask-image: none; }
 .full-yard .build-controls { width: min(100%, 42rem); margin: 0 auto; }
 .full-yard .expand-yard, .full-yard .yard-caption a { display: none; }
-.full-yard form { position: absolute; top: .7rem; right: .7rem; }
+.full-yard form { position: absolute; z-index: 2; top: .7rem; right: .7rem; }
 .full-yard form button { width: 2.75rem; height: 2.75rem; border: 1px solid #ffffff90; border-radius: .15rem; background: #1c1c18ed; color: var(--paper); font: 500 1.6rem/1 system-ui; }
 .full-yard form button:hover { color: var(--signal); }
 
 /* All joints are in the sign's 600 × 210 viewBox. The two strikes land at
    54% and 78% of the same clock, first on the tilted M, then on the level M. */
 .loose-m { transform-origin: 540px 45px; }
+.build-rig { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.impact { filter: drop-shadow(0 2px 2px #67370e); }
 .worker { filter: drop-shadow(2px 5px 4px #13130b91); }
 .boots { transform-origin: 657px 141px; }
 .worker-head { transform-origin: 656px 91px; }
@@ -235,7 +238,9 @@ html:has(.full-yard[open]) { overflow: hidden; }
     animation: speak 1.18s calc(var(--install-time) * .95) ease-in-out,
                idle-blink 6s calc(var(--install-time) + 1.3s) infinite;
   }
-  .guide-toggle .builder-face { animation: idle-blink 6s infinite; }
+  .guide-toggle .builder-face, .worker { animation: idle-blink 6s infinite; }
+  .sign-ask { transition: transform .35s ease; }
+  .on-site .sign-ask::before { visibility: hidden; }
   .builder-face.is-speaking { animation: speak 1.6s ease-in-out; }
   .is-installing .forearm { animation-name: reach-letter; }
   .is-installing .swing { animation-name: hammer-letter; }
@@ -615,6 +620,7 @@ body:has(.guide[open]) :is(.sign-ask, .guide-toggle) { visibility: hidden; }
   .yard:has(.sign-ask:not([hidden])) { --sky: calc(min(25rem, (100vw - 2rem) * .83) * .35 + 5.9rem); }
   .sign-assembly .sign-ask { top: calc(100% + .95rem); left: auto; right: -12%; font-size: .875rem; }
   .sign-assembly .sign-ask::before { left: auto; right: .9rem; top: -.65rem; transform: rotate(90deg); }
+  .on-site .sign-ask { transform: translateX(-60%); }
 }
 @media (max-width: 40rem) {
   .yard-inner .expand-yard { display: none; }

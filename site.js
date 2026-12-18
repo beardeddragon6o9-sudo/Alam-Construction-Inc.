@@ -16,6 +16,7 @@ function updateMotionControl() {
 }
 
 replayButton.addEventListener('click', () => {
+  selectStage(stage);
   // The replay button can be a screen below the sign on shorter phones.
   if (sign.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: 'instant' });
   playSignInstall();
@@ -34,65 +35,220 @@ const expandYard = controls.querySelector('.expand-yard');
 const playBuild = controls.querySelector('.play-build');
 const stops = [...controls.querySelectorAll('.stages button')];
 const layers = [...document.querySelectorAll('.build-layer')];
+
+// The stops share the photograph's 1672 × 941 coordinates. Aim at the
+// deck edge, slab, post cap, siding, gable and the little bistro table.
+const targets = [[990, 542], [836, 664], [781, 392], [1060, 506], [1205, 241], [1120, 469]];
+const rig = document.querySelector('.build-rig');
+const carrier = rig.querySelector('.carrier');
+const impact = rig.querySelector('.impact');
+const signFace = sign.querySelector('.sign-face');
+const stunt = sign.querySelector('.stunt');
+const homeSlot = stunt.nextElementSibling;
+const arm = stunt.querySelector('.forearm');
+const hammer = stunt.querySelector('.swing');
+const boots = stunt.querySelector('.boots');
+const head = stunt.querySelector('.worker-head');
+const lastStage = targets.length;
+const hitTime = 1000;
 let stage = 0;
 let playing = !reducedMotion.matches;
 let inView = true;
-let advance;
+let frameId, previousTime, positions;
+let departure;
+let from = 0;
+let to = 1;
+let singleStep = false;
+let elapsed = -3650; // Let the sign installation and greeting finish first.
+
+// Map both SVGs into the same overlay, including the desktop image crop.
+// At impact the hammer face is at (539,155) and the rope hand at (692,100).
+function measureRoute() {
+  if (rig.hasAttribute('hidden')) return;
+  const origin = rig.getBoundingClientRect();
+  const photo = scene.getScreenCTM();
+  const logo = signFace.getScreenCTM();
+  const size = Math.max(.29, Math.min(photo.a * .78, 1.15));
+  const home = fullYard.open
+    ? { x: origin.width * .56, y: -110 * size, size }
+    : { x: logo.e - origin.left + 692 * logo.a, y: logo.f - origin.top + 100 * logo.d, size: logo.a };
+  positions = [home, ...targets.map(([x, y]) => ({
+    x: photo.e - origin.left + x * photo.a + 153 * size,
+    y: photo.f - origin.top + y * photo.d - 55 * size,
+    size
+  }))];
+  poseBuilder();
+}
+
+function leaveSign() {
+  sign.classList.remove('is-installing');
+  sign.classList.add('on-site');
+  carrier.append(stunt);
+  rig.removeAttribute('hidden');
+  measureRoute();
+}
+
+function parkBuilder() {
+  if (rig.hasAttribute('hidden')) return;
+  for (const joint of [arm, hammer, boots, head]) joint.style.removeProperty('transform');
+  signFace.insertBefore(stunt, homeSlot);
+  rig.setAttribute('hidden', '');
+  sign.classList.remove('on-site');
+}
+
+function progress(start, end) {
+  return Math.min(1, Math.max(0, (elapsed - start) / (end - start)));
+}
+
+function ease(t) {
+  return t * t * (3 - 2 * t);
+}
+
+function poseBuilder() {
+  const a = departure ?? positions[from];
+  const b = positions[to];
+  const travel = ease(progress(0, to ? 760 : 1050));
+  const arc = Math.sin(Math.PI * travel);
+  const size = a.size + (b.size - a.size) * travel;
+  const direction = Math.sign(b.x - a.x);
+  // Drop clear of the sign before swinging across, then settle on the rope.
+  const across = !from ? travel ** 2 : !to ? 1 - (1 - travel) ** 2 : travel;
+  const bounce = to ? Math.sin(Math.PI * progress(610, 900)) : 0;
+  const x = a.x + (b.x - a.x) * across;
+  const y = a.y + (b.y - a.y) * travel + size * (arc * (from && to ? -42 : 30) + bounce * 10);
+  const lean = direction * (bounce * 3 - arc * 9);
+  carrier.setAttribute('transform', `translate(${x} ${y}) scale(${size}) rotate(${lean}) translate(-692 -100)`);
+  boots.style.transform = `rotate(${direction * (arc * 12 - bounce * 7)}deg)`;
+
+  const lift = to ? ease(progress(540, 840)) : 0;
+  const strike = to ? progress(840, hitTime) ** 2 : 0;
+  const recovery = ease(progress(hitTime + 55, hitTime + 490));
+  const windup = lift * (1 - strike);
+  const swing = strike * (1 - recovery);
+  arm.style.transform = `rotate(${-32 + 16 * windup + 22 * swing}deg)`;
+  hammer.style.transform = `rotate(${87 + 12 * windup - 122 * swing}deg)`;
+  const nod = to === lastStage ? Math.sin(Math.PI * progress(1550, 1960)) : 0;
+  head.style.transform = `rotate(${-7 * lift * (1 - recovery) - 13 * nod}deg)`;
+
+  const flash = progress(hitTime, hitTime + 250);
+  impact.setAttribute('opacity', strike === 1 ? 1 - flash : 0);
+  impact.setAttribute('transform', `translate(${b.x - 153 * size} ${b.y + 55 * size}) scale(${size * (1 + flash)})`);
+}
 
 function updateBuild() {
-  window.clearTimeout(advance);
-  const finished = stage === stops.length - 1;
-  if (finished) playing = false;
-
   stops.forEach((stop, index) => {
     stop.setAttribute('aria-pressed', String(index === stage));
     stop.classList.toggle('done', index < stage);
   });
   layers.forEach((layer, index) => layer.classList.toggle('installed', index < stage));
+  const finished = stage === lastStage && rig.hasAttribute('hidden') && !playing;
   playBuild.dataset.action = playing ? 'pause' : finished ? 'restart' : 'play';
   playBuild.setAttribute('aria-label', playing ? 'Pause renovation' : finished ? 'Replay renovation' : 'Play renovation');
+}
 
-  if (playing && inView && !document.hidden && document.readyState === 'complete') {
-    // Give the worker time to set the sign before starting the first addition.
-    advance = window.setTimeout(() => {
-      stage++;
-      updateBuild();
-    }, stage === 0 ? 2800 : 1850);
+// One clock controls both the swing and the reveal. Pauses never queue up hits.
+function tick(now) {
+  elapsed += Math.min((now - (previousTime ?? now)) * (singleStep ? 1.45 : 1), 60);
+  previousTime = now;
+  if (elapsed >= 0 && !reducedMotion.matches) {
+    if (rig.hasAttribute('hidden')) leaveSign();
+    else poseBuilder();
   }
+  if (to && elapsed >= hitTime && stage !== to) {
+    stage = to;
+    updateBuild();
+  }
+  const duration = !to ? 1050 : to === lastStage ? 2100 : 1810;
+  if (elapsed >= duration) {
+    if (!to || (stage === lastStage && reducedMotion.matches)) {
+      selectStage(stage);
+      return;
+    }
+    from = to;
+    departure = undefined;
+    to = singleStep || stage === lastStage ? 0 : stage + 1;
+    elapsed = 0;
+  }
+  frameId = requestAnimationFrame(tick);
+}
+
+function syncPlayback() {
+  cancelAnimationFrame(frameId);
+  previousTime = undefined;
+  if (playing && inView && !document.hidden && document.readyState === 'complete') {
+    frameId = requestAnimationFrame(tick);
+  }
+  updateBuild();
+}
+
+function selectStage(index) {
+  parkBuilder();
+  playing = false;
+  singleStep = false;
+  departure = undefined;
+  stage = index;
+  from = 0;
+  to = stage + 1;
+  elapsed = 0;
+  syncPlayback();
 }
 
 playBuild.addEventListener('click', () => {
-  if (stage === stops.length - 1) stage = 0;
+  if (stage === lastStage && rig.hasAttribute('hidden') && !playing) {
+    selectStage(0);
+    elapsed = -500;
+  }
   playing = !playing;
-  updateBuild();
+  syncPlayback();
 });
+// Step forward with one quick strike. Scrub or go back for an instant comparison.
 stops.forEach((stop, index) => stop.addEventListener('click', () => {
-  stage = index;
-  playing = false;
-  updateBuild();
+  if (index !== stage + 1 || reducedMotion.matches) {
+    selectStage(index);
+    return;
+  }
+  if (to !== index) {
+    // If tapped on the way back, carry on from the current point on the rope.
+    if (!to) {
+      const matrix = carrier.transform.baseVal.consolidate().matrix;
+      const hand = new DOMPoint(692, 100).matrixTransform(matrix);
+      departure = { x: hand.x, y: hand.y, size: Math.hypot(matrix.a, matrix.b) };
+    }
+    from = to;
+    to = index;
+    elapsed = 0;
+  }
+  elapsed = Math.max(0, elapsed);
+  playing = true;
+  singleStep = true;
+  syncPlayback();
 }));
 reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) playing = false;
-  updateBuild();
+  if (reducedMotion.matches) selectStage(stage);
 });
-document.addEventListener('visibilitychange', updateBuild);
-window.addEventListener('load', updateBuild);
+document.addEventListener('visibilitychange', syncPlayback);
+window.addEventListener('load', syncPlayback);
 const yardObserver = new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;
-  updateBuild();
+  syncPlayback();
 });
 yardObserver.observe(scene);
+const routeObserver = new ResizeObserver(measureRoute);
+for (const element of [scene, rig, signFace]) routeObserver.observe(element);
 expandYard.addEventListener('click', () => {
-  fullYard.append(scene, panel);
+  fullYard.append(scene, panel, rig);
   fullYard.showModal();
+  measureRoute();
 });
 fullYard.addEventListener('close', () => {
   yardInner.before(scene);
   yardInner.append(panel);
+  fullYard.before(rig);
+  measureRoute();
   expandYard.focus({ preventScroll: true });
 });
 controls.hidden = false;
-updateBuild();
+syncPlayback();
 
 const guide = document.querySelector('#guide');
 const officeLink = guide.querySelector('.guide-next');
