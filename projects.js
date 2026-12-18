@@ -33,6 +33,24 @@ const jobPhotos = Object.fromEntries([
     note: 'The horizontal boards form a tall screen along the side of the deck. The fence steps down near the stairs, opening up the view into the yard.'
   },
   {
+    id: 'feature-wall', label: 'Living room', trade: 'Interior finishes',
+    title: 'A living room feature wall',
+    alt: 'Vertical wood slats set into a pale veined wall with a floating white shelf and built-in shelves beside the window',
+    note: 'The wood slats run all the way to the floor behind the floating shelf. Their warm colour picks up the floor tones and breaks up the wide stretch of pale wall.'
+  },
+  {
+    id: 'mobile-home', label: 'Mobile home', trade: 'Exterior finishes',
+    title: 'A mobile home with character',
+    alt: 'Mobile home with grey siding, golden wood panels around two windows, black trim and a small wood porch',
+    note: 'Shirzad brought warmth to the grey siding with golden wood panels around the windows. The black trim follows the roofline and frames each panel, giving this mobile home its own character.'
+  },
+  {
+    id: 'island', label: 'Kitchen island', trade: 'Interior finishes',
+    title: 'A sunlit kitchen island',
+    alt: 'White kitchen island with a dark sink, brass-toned tap and black cabinet pulls beside a wide window',
+    note: 'The sink sits near the window end of the island, leaving a long stretch of counter for prep. Black pulls stand out against the white doors on both the island and the back wall.'
+  },
+  {
     id: 'living', label: 'Lounge', trade: 'Interior carpentry',
     title: 'Looking out over the living room',
     alt: 'Open loft sitting area with a red sofa, timber brackets and wood railing overlooking a stone fireplace',
@@ -66,7 +84,10 @@ const projects = [
   },
   { label: 'Front porch', views: ['porch'] },
   { label: 'Kitchen', views: ['kitchen'] },
-  { label: 'Privacy fence', views: ['fence'] }
+  { label: 'Privacy fence', views: ['fence'] },
+  { label: 'Living room', views: ['feature-wall'] },
+  { label: 'Mobile home', views: ['mobile-home'] },
+  { label: 'Kitchen island', views: ['island'] }
 ];
 
 if (typeof module !== 'undefined') module.exports = { projects, jobPhotos };

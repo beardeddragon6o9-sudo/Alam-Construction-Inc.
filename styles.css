@@ -358,6 +358,11 @@ html:has(.job-view[open]) { overflow: hidden; }
 .work-thumbs button:hover img, .work-thumbs button[aria-pressed="true"] img { opacity: 1; }
 .work-thumbs button[aria-pressed="true"] { color: var(--signal); }
 .work-thumbs button[aria-pressed="true"] img { outline: .2rem solid var(--signal); outline-offset: -.2rem; }
+/* Keep the island in view when the near-square kitchen photo fills a wide slot. */
+.photo-slot img[src$="/island.webp"], .work-thumbs img[src$="/island-thumb.webp"] { object-position: center 88%; }
+@media (max-width: 68rem) {
+  .work-thumbs { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: .85rem; }
+}
 @media (max-width: 54rem) {
   .work-feature { grid-template-columns: minmax(0,1fr); gap: 1.35rem; }
   .job-guide { margin-top: 1rem; }
@@ -368,11 +373,14 @@ html:has(.job-view[open]) { overflow: hidden; }
   .work-header { gap: .4rem; margin-bottom: 1.15rem; }
   .work-nav { gap: .3rem; }
   .work-header h2 { font-size: clamp(1.4rem, 6.7vw, 2.4rem); }
-  .work-thumbs { grid-auto-flow: row; grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: .85rem; }
   .work-thumbs button { align-self: start; font-size: .79rem; }
   .work-thumbs img { aspect-ratio: 1.55; }
   .job-photo .compare { bottom: .55rem; left: .55rem; font-size: .82rem; padding-inline: .65rem; }
   .work-log > .shell { padding-bottom: 4.5rem; }
+}
+@media (max-width: 32rem) {
+  .work-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-thumbs img { aspect-ratio: 2.1; }
 }
 .office { background: #ddc7a0; }
 .office h2 { text-wrap: balance; }
