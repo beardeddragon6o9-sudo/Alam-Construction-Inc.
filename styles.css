@@ -29,7 +29,7 @@ section[id] { scroll-margin-top: 1.5rem; }
 .gate { position: relative; z-index: 1; background: var(--asphalt); color: var(--paper); border-bottom: 1px solid #ffffff20; }
 .gate-inner, .footer-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .badge { display: inline-flex; align-items: center; gap: .65rem; line-height: .9; font-weight: 900; font-size: 1.45rem; text-decoration: none; }
-.badge > span:first-child { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; color: var(--asphalt); background: var(--signal); font-weight: 950; }
+.badge svg { flex: none; width: 2.75rem; height: auto; }
 .badge small { display: block; margin-top: .35rem; font: 700 .65rem/1 var(--utility); letter-spacing: .045em; }
 .gate nav { display: flex; align-items: center; gap: clamp(.9rem, 2.5vw, 2.5rem); }
 .gate nav a { text-decoration: none; font-size: .95rem; font-weight: 650; white-space: nowrap; }
@@ -638,13 +638,17 @@ body:has(.guide[open]) :is(.sign-ask, .guide-toggle) { visibility: hidden; }
 }
 @media (max-width: 26rem) {
   .badge { gap: .4rem; font-size: 1.15rem; }
+  .badge svg { width: 2.2rem; }
   .badge small { font-size: .55rem; letter-spacing: .02em; }
   .gate nav { gap: .6rem; }
   .gate nav a { font-size: .8rem; }
   .office-contact a { font-size: .925rem; }
 }
 @media (max-width: 22rem) {
-  .badge > span:first-child { display: none; }
+  .badge svg { width: 1.8rem; }
+  .gate-inner { width: calc(100% - 1.25rem); gap: .4rem; }
+  .gate nav { gap: .5rem; }
+  .gate nav a { font-size: .8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
