@@ -123,19 +123,26 @@ section[id] { scroll-margin-top: 1.5rem; }
   .cedar { --start: inset(0 38% 0 62%); --end: inset(0 0 0 62%); --pace: steps(24); }
   .furnished { transition-duration: .65s; }
 }
-.build-controls {
+.build-panel {
   grid-area: 2 / 1;
   place-self: end;
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  padding: .3rem;
   background: #1c1c18f5;
   color: var(--paper);
-  border: 1px solid #eee7cb59;
-  border-radius: .22rem;
+  border-radius: .25rem;
   box-shadow: 0 .25rem .8rem #14140e45;
 }
+.build-controls { display: flex; padding: .3rem; }
+.yard-caption {
+  margin: 0 .6rem;
+  padding: .42rem .25rem .52rem;
+  border-top: 1px solid #eee7cb40;
+  color: #fff8ec;
+  font-size: .83rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.yard-caption a { color: var(--signal); font-weight: 700; text-underline-offset: .18em; white-space: nowrap; margin-inline-start: .45rem; }
+.yard-caption a:focus-visible { outline-color: white; }
 .build-controls button { border: 0; padding: 0; background: none; color: inherit; }
 .build-controls button:focus-visible { outline-color: #fff; outline-offset: 1px; }
 .build-controls .play-build { display: grid; place-items: center; flex: none; width: 2.8rem; color: var(--ink); background: var(--signal); border-radius: .12rem; }
@@ -176,7 +183,7 @@ section[id] { scroll-margin-top: 1.5rem; }
 /* The expanded view uses the same controls and keeps the selected stage. */
 html:has(.full-yard[open]) { overflow: hidden; }
 .full-yard {
-  width: min(100%, calc((100dvh - 5rem) * 1672 / 941));
+  width: min(100%, calc((100dvh - 7rem) * 1672 / 941));
   max-width: 100%;
   max-height: 100%;
   padding: 0;
@@ -186,8 +193,8 @@ html:has(.full-yard[open]) { overflow: hidden; }
 }
 .full-yard::backdrop { background: #090a08ed; }
 .full-yard .backyard { position: static; display: block; height: auto; mask-image: none; }
-.full-yard .build-controls { width: min(100%, 42rem); margin: .5rem auto; box-shadow: none; border-color: transparent; }
-.full-yard .expand-yard { display: none; }
+.full-yard .build-controls { width: min(100%, 42rem); margin: 0 auto; }
+.full-yard .expand-yard, .full-yard .yard-caption a { display: none; }
 .full-yard form { position: absolute; top: .7rem; right: .7rem; }
 .full-yard form button { width: 2.75rem; height: 2.75rem; border: 1px solid #ffffff90; border-radius: .15rem; background: #1c1c18ed; color: var(--paper); font: 500 1.6rem/1 system-ui; }
 .full-yard form button:hover { color: var(--signal); }
@@ -557,7 +564,7 @@ body:has(.guide[open]) :is(.sign-ask, .guide-toggle) { visibility: hidden; }
   .yard-inner { min-height: 0; padding-block: 0 3.25rem; grid-template-rows: var(--sky) var(--photo) auto auto; }
   .sign-assembly { margin-top: 1.25rem; }
   .yard-copy { grid-area: 4 / 1; margin-top: 1.75rem; }
-  .build-controls { grid-area: 3 / 1; justify-self: center; width: min(100%, 40rem); margin-top: -.65rem; }
+  .yard-inner .build-panel { grid-area: 3 / 1; justify-self: center; width: min(100%, 40rem); margin-top: -.65rem; }
   .stages button { min-width: 0; }
 }
 @media (max-width: 47rem) {
@@ -580,9 +587,12 @@ body:has(.guide[open]) :is(.sign-ask, .guide-toggle) { visibility: hidden; }
 }
 @media (max-width: 40rem) {
   .yard-inner .expand-yard { display: none; }
+  .yard-caption { font-size: .8rem; }
+  .yard-caption a { display: block; margin: 0; padding: .3rem 0; }
 }
 @media (max-width: 34rem) {
-  .build-controls { width: calc(100% + 1.25rem); padding: .2rem; }
+  .yard-inner .build-panel { width: calc(100% + 1.25rem); }
+  .build-controls { padding: .2rem; }
   .build-controls .play-build { width: 2.45rem; }
   .stages { padding-inline: .15rem; }
   .stages button { font-size: clamp(.62rem, 3vw, .8rem); }

@@ -29,7 +29,7 @@
       <!-- The three photographs share the same camera and 1672 × 941 coordinate system.
            Only the installed surfaces are revealed, so the surroundings stay still. -->
       <svg class="backyard" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice"
-           role="img" aria-label="A backyard renovation concept overlooking Okanagan Lake">
+           role="img" aria-label="Illustration of a backyard renovation overlooking Okanagan Lake, inspired by our completed projects">
         <image width="1672" height="941" href="assets/backyard-lawn.webp" />
         <defs>
           <image id="built" width="1672" height="941" href="assets/backyard-built.webp" />
@@ -198,28 +198,31 @@
             <button class="replay" type="button" hidden><span aria-hidden="true">↻</span> Replay sign install</button>
           </div>
         </div>
-        <div class="build-controls" role="group" aria-label="Backyard renovation" hidden>
-          <button class="play-build" type="button" aria-label="Play renovation">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path class="play" d="M6 3 21 12 6 21Z"/>
-              <path class="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z"/>
-              <path class="restart" fill="none" stroke="currentColor" stroke-width="2.3" d="M4 4V10H10 M4.5 9A8 8 0 1 1 5 16"/>
-            </svg>
-          </button>
-          <div class="stages" role="group" aria-label="Show a renovation stage">
-            <button type="button" aria-pressed="true">Start</button>
-            <button type="button">Deck</button>
-            <button type="button">Concrete</button>
-            <button type="button">Fence</button>
-            <button type="button">Siding</button>
-            <button type="button">Cedar</button>
-            <button type="button">Finish</button>
+        <div class="build-panel">
+          <div class="build-controls" role="group" aria-label="Backyard renovation" hidden>
+            <button class="play-build" type="button" aria-label="Play renovation">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="play" d="M6 3 21 12 6 21Z"/>
+                <path class="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z"/>
+                <path class="restart" fill="none" stroke="currentColor" stroke-width="2.3" d="M4 4V10H10 M4.5 9A8 8 0 1 1 5 16"/>
+              </svg>
+            </button>
+            <div class="stages" role="group" aria-label="Show a renovation stage">
+              <button type="button" aria-pressed="true">Start</button>
+              <button type="button">Deck</button>
+              <button type="button">Concrete</button>
+              <button type="button">Fence</button>
+              <button type="button">Siding</button>
+              <button type="button">Cedar</button>
+              <button type="button">Finish</button>
+            </div>
+            <button class="expand-yard" type="button" aria-label="View full backyard" title="View full backyard" aria-haspopup="dialog" aria-controls="full-yard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 4H4V9 M15 4H20V9 M4 15V20H9 M15 20H20V15"/>
+              </svg>
+            </button>
           </div>
-          <button class="expand-yard" type="button" aria-label="View full backyard" title="View full backyard" aria-haspopup="dialog" aria-controls="full-yard">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M9 4H4V9 M15 4H20V9 M4 15V20H9 M15 20H20V15"/>
-            </svg>
-          </button>
+          <p class="yard-caption">A decorative example inspired by our completed projects. <a href="#work">See real projects <span aria-hidden="true">↗</span></a></p>
         </div>
       </div>
       <dialog class="full-yard" id="full-yard" aria-label="Backyard renovation concept">

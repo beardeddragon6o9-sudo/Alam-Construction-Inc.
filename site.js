@@ -25,7 +25,8 @@ updateMotionControl();
 playSignInstall();
 
 // Each stop adds one layer to the same view. Picking a stop holds that view.
-const controls = document.querySelector('.build-controls');
+const panel = document.querySelector('.build-panel');
+const controls = panel.querySelector('.build-controls');
 const scene = document.querySelector('.backyard');
 const yardInner = document.querySelector('.yard-inner');
 const fullYard = document.querySelector('#full-yard');
@@ -82,12 +83,12 @@ const yardObserver = new IntersectionObserver(([entry]) => {
 });
 yardObserver.observe(scene);
 expandYard.addEventListener('click', () => {
-  fullYard.append(scene, controls);
+  fullYard.append(scene, panel);
   fullYard.showModal();
 });
 fullYard.addEventListener('close', () => {
   yardInner.before(scene);
-  yardInner.append(controls);
+  yardInner.append(panel);
   expandYard.focus({ preventScroll: true });
 });
 controls.hidden = false;
