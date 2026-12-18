@@ -202,7 +202,7 @@ html:has(.full-yard[open]) { overflow: hidden; }
 
 /* All joints are in the sign's 600 × 210 viewBox. The two strikes land at
    54% and 78% of the same clock, first on the tilted M, then on the level M. */
-.loose-m { transform-origin: 540px 45px; }
+.loose-m { transform-origin: 538px 45px; }
 .build-rig { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .impact { filter: drop-shadow(0 2px 2px #67370e); }
 .worker { filter: drop-shadow(2px 5px 4px #13130b91); }
